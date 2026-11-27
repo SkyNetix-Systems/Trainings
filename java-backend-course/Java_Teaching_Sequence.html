@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkyNetix Systems Java training teaching sequence and syllabus roadmap.">
+  <title>SkyNetix | Java Teaching Sequence</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #172033;
+      --muted: #667085;
+      --primary: #2457c5;
+      --primary-soft: #eaf0ff;
+      --border: #e3e8f0;
+      --success: #16845b;
+      --shadow: 0 8px 28px rgba(25, 45, 85, .07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .hero {
+      background: linear-gradient(125deg, #10234d, #2457c5);
+      color: white;
+      padding: 52px 22px 44px;
+    }
+    .hero-inner, main { max-width: 1050px; margin: 0 auto; }
+    .brand {
+      display: inline-block;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      opacity: .85;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.12; }
+    .hero p { max-width: 700px; margin: 15px 0 0; color: #e2eaff; font-size: 1.05rem; }
+    main { padding: 28px 20px 60px; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 15px 18px; box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .progress-wrap { flex: 1; min-width: 210px; }
+    .progress-label { display: flex; justify-content: space-between; gap: 12px; font-size: .9rem; color: var(--muted); margin-bottom: 7px; }
+    .progress { height: 9px; background: #e9edf5; border-radius: 99px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0; background: var(--success); transition: width .2s ease; }
+    button {
+      border: 1px solid var(--border); background: white; color: var(--text);
+      border-radius: 10px; padding: 9px 13px; font-weight: 650; cursor: pointer;
+    }
+    button:hover { border-color: var(--primary); color: var(--primary); }
+    .phase {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 17px; box-shadow: var(--shadow); margin: 18px 0; overflow: hidden;
+    }
+    .phase-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 18px 21px; background: #fbfcff; border-bottom: 1px solid var(--border);
+    }
+    .phase-title { margin: 0; font-size: 1.15rem; }
+    .phase-count { color: var(--muted); font-size: .86rem; white-space: nowrap; }
+    .topics { padding: 6px 20px 13px; }
+    .topic {
+      display: grid; grid-template-columns: 42px minmax(0, 1fr) auto;
+      align-items: center; gap: 13px; padding: 13px 0; border-bottom: 1px solid #edf0f5;
+    }
+    .topic:last-child { border-bottom: 0; }
+    .number {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      background: var(--primary-soft); color: var(--primary); font-weight: 800;
+    }
+    .filename { font-weight: 750; overflow-wrap: anywhere; }
+    .description { color: var(--muted); font-size: .91rem; margin-top: 2px; }
+    .check {
+      display: flex; align-items: center; gap: 7px; color: var(--muted);
+      font-size: .82rem; white-space: nowrap; cursor: pointer;
+    }
+    .check input { width: 17px; height: 17px; accent-color: var(--success); }
+    .note {
+      background: #eef6ff; border: 1px solid #d9e9ff; border-radius: 14px;
+      padding: 18px 20px; margin-top: 24px;
+    }
+    .note h2 { margin: 0 0 7px; font-size: 1.05rem; }
+    .note p { margin: 0; color: #34445f; }
+    footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 24px; }
+    @media (max-width: 620px) {
+      .hero { padding: 38px 18px; }
+      main { padding: 20px 13px 45px; }
+      .phase-head { padding: 15px; }
+      .topics { padding: 4px 14px 10px; }
+      .topic { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; }
+      .check { grid-column: 2; }
+      .phase-count { font-size: .78rem; }
+    }
+    @media print {
+      body { background: white; }
+      .hero { background: white; color: black; padding: 15px 0; }
+      .hero p { color: #333; }
+      main { padding: 10px 0; }
+      .toolbar button, .check { display: none; }
+      .phase { box-shadow: none; break-inside: avoid; }
+      .phase-head { background: #f3f3f3; }
+      footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand">SkyNetix Systems</div>
+      <h1>Java Teaching Sequence</h1>
+      <p>A structured, step-by-step roadmap for teaching Core Java, Object-Oriented Programming, Collections, Concurrency and modern Java features.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar" aria-label="Course progress">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Teaching progress</span>
+          <strong id="progressText">0 of 18 completed</strong>
+        </div>
+        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      </div>
+      <button type="button" onclick="window.print()">Print / Save PDF</button>
+      <button type="button" id="resetButton">Reset progress</button>
+    </section>
+
+    <div id="phases"></div>
+
+    <section class="note">
+      <h2>Before starting Spring Boot</h2>
+      <p>Add JDBC, SQL, Maven, HTTP fundamentals, JSON and REST API concepts after Core Java. These topics provide the bridge from Java fundamentals to professional backend development.</p>
+    </section>
+  </main>
+
+  <footer>SkyNetix Systems · Core Java Training Roadmap · Java 17</footer>
+
+  <script>
+    const phases = [
+      {
+        title: "Phase 1 – Java Fundamentals",
+        items: [
+          ["Operators.java", "Arithmetic, logical, relational and bitwise operators"],
+          ["ControlFlows.java", "If-else, switch, for, while, do-while, break and continue"],
+          ["Arrays.java", "1D and 2D arrays, searching, sorting and copying"]
+        ]
+      },
+      {
+        title: "Phase 2 – Methods and Object-Oriented Programming",
+        items: [
+          ["Methods.java", "Methods, parameters, return types, overloading and recursion"],
+          ["ClassesObjects.java", "Classes, objects, constructors, this and static members"],
+          ["Encapsulation.java", "Private fields, getters, setters and data hiding"],
+          ["Inheritance.java", "Inheritance, super, overriding and polymorphism"],
+          ["Abstraction.java", "Abstract classes, interfaces and abstraction"],
+          ["NestedClasses.java", "Inner, static nested, local and anonymous classes"]
+        ]
+      },
+      {
+        title: "Phase 3 – Exception Handling",
+        items: [
+          ["ExceptionHandling.java", "try, catch, finally, throw, throws and custom exceptions"]
+        ]
+      },
+      {
+        title: "Phase 4 – Collections and Generics",
+        items: [
+          ["CollectionFramework.java", "List, Set, Queue, Map, Iterator and Comparator"],
+          ["Generics.java", "Generic classes, methods, bounded types and wildcards"]
+        ]
+      },
+      {
+        title: "Phase 5 – Java I/O",
+        items: [
+          ["IOStreams.java", "File handling, byte streams and character streams"],
+          ["StreamHandling.java", "Buffered streams, data streams and serialization"]
+        ]
+      },
+      {
+        title: "Phase 6 – Multithreading",
+        items: [
+          ["Multithreading.java", "Thread, Runnable, synchronization, ExecutorService and Future"]
+        ]
+      },
+      {
+        title: "Phase 7 – Functional Programming",
+        items: [
+          ["Lambdas.java", "Lambda expressions, functional interfaces, Predicate, Function, Consumer and Supplier"]
+        ]
+      },
+      {
+        title: "Phase 8 – Java Stream API",
+        items: [
+          ["StreamAPI.java", "filter, map, flatMap, sorted, reduce, collect and groupingBy"]
+        ]
+      },
+      {
+        title: "Phase 9 – Advanced Java",
+        items: [
+          ["Reflection.java", "Reflection API, class metadata, fields, methods and annotations"]
+        ]
+      }
+    ];
+
+    const container = document.getElementById("phases");
+    let sequence = 0;
+    const checkboxes = [];
+
+    phases.forEach((phase, phaseIndex) => {
+      const section = document.createElement("section");
+      section.className = "phase";
+
+      const head = document.createElement("div");
+      head.className = "phase-head";
+      const title = document.createElement("h2");
+      title.className = "phase-title";
+      title.textContent = phase.title;
+      const count = document.createElement("span");
+      count.className = "phase-count";
+      count.textContent = `${phase.items.length} ${phase.items.length === 1 ? "file" : "files"}`;
+      head.append(title, count);
+
+      const topics = document.createElement("div");
+      topics.className = "topics";
+
+      phase.items.forEach(([filename, description]) => {
+        sequence += 1;
+        const row = document.createElement("div");
+        row.className = "topic";
+
+        const number = document.createElement("div");
+        number.className = "number";
+        number.textContent = sequence;
+
+        const details = document.createElement("div");
+        const file = document.createElement("div");
+        file.className = "filename";
+        file.textContent = filename;
+        const desc = document.createElement("div");
+        desc.className = "description";
+        desc.textContent = description;
+        details.append(file, desc);
+
+        const label = document.createElement("label");
+        label.className = "check";
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.setAttribute("aria-label", `Mark ${filename} completed`);
+        checkbox.addEventListener("change", updateProgress);
+        const status = document.createElement("span");
+        status.textContent = "Completed";
+        label.append(checkbox, status);
+
+        row.append(number, details, label);
+        topics.append(row);
+        checkboxes.push(checkbox);
+      });
+
+      section.append(head, topics);
+      container.append(section);
+    });
+
+    function updateProgress() {
+      const completed = checkboxes.filter(box => box.checked).length;
+      const total = checkboxes.length;
+      document.getElementById("progressText").textContent = `${completed} of ${total} completed`;
+      document.getElementById("progressBar").style.width = `${(completed / total) * 100}%`;
+    }
+
+    document.getElementById("resetButton").addEventListener("click", () => {
+      checkboxes.forEach(box => box.checked = false);
+      updateProgress();
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

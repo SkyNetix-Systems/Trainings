@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Detailed Java 17 teaching guide by SkyNetix Systems with explanations, runnable examples and expected output.">
+<title>SkyNetix Systems | Java 17 Detailed Teaching Guide</title>
+<style>
+:root{--navy:#10234d;--blue:#2457c5;--sky:#eaf0ff;--ink:#172033;--muted:#64748b;--line:#dfe6f0;--paper:#f5f7fb;--white:#fff;--green:#16845b;--code:#101827;--code-text:#e5edf9;--gold:#fff7df}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,Segoe UI,Arial,sans-serif}
+.hero{background:linear-gradient(125deg,#0b1734,#183d82 65%,#2457c5);color:#fff;padding:48px 22px 40px}.wrap{max-width:1180px;margin:auto}.brand{font-size:.78rem;letter-spacing:.16em;font-weight:800;text-transform:uppercase;color:#d9e5ff}.hero h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.1;margin:12px 0}.hero p{max-width:790px;color:#e3ebff;margin:14px 0 0;font-size:1.08rem}.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chip{background:#ffffff1c;border:1px solid #ffffff35;border-radius:999px;padding:5px 11px;font-size:.84rem}
+.sticky{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.toolbar{max-width:1180px;margin:auto;padding:12px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.search{flex:1;min-width:220px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}.btn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 13px;font-weight:700;cursor:pointer;color:var(--ink)}.btn:hover{border-color:var(--blue);color:var(--blue)}
+.layout{max-width:1180px;margin:26px auto;padding:0 20px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px}.toc{position:sticky;top:82px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 5px 20px #14264b08}.toc h2{font-size:1rem;margin:0 0 10px}.toc a{display:block;color:#46546c;text-decoration:none;font-size:.88rem;padding:6px 8px;border-radius:8px}.toc a:hover{background:var(--sky);color:var(--blue)}.toc .small{font-size:.8rem;color:var(--muted);margin:0 0 10px}
+.chapter{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:22px;overflow:hidden;box-shadow:0 8px 25px #14264b08}.chapter-head{padding:25px 28px;background:linear-gradient(110deg,#f8faff,#fff);border-bottom:1px solid var(--line)}.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}.chapter h2{font-size:1.65rem;line-height:1.25;margin:7px 0}.chapter-head p{margin:8px 0 0;color:#4d5b72;max-width:850px}.chapter-body{padding:18px 28px 26px}.concept{padding:17px 0;border-bottom:1px solid #edf1f6}.concept:last-of-type{border-bottom:0}.concept h3,.bridge-card h3{font-size:1.12rem;margin:0 0 7px}.concept p,.bridge-card p{margin:0 0 12px;color:#46546a}.example-label{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);margin:10px 0 5px}pre{margin:0 0 10px;overflow:auto;background:var(--code);color:var(--code-text);padding:16px;border-radius:12px;font:13.5px/1.55 Consolas,Monaco,monospace;tab-size:4}details{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fbfcff}summary{cursor:pointer;font-weight:700;color:#3a4961}details .output{margin:10px 0 0;background:#eef2f8;color:#27344b;padding:11px;border-radius:8px;white-space:pre-wrap}.trainer-tip{margin-top:18px;background:var(--gold);border:1px solid #f0dfaa;border-radius:12px;padding:14px 16px}.trainer-tip p{margin:4px 0 0;color:#5b4b23}
+.bridge{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;margin:25px 0}.bridge h2{margin:0 0 8px}.bridge-intro{color:var(--muted);margin:0 0 18px}.bridge-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.bridge-card{border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.bridge-card pre{font-size:12.5px}.callout{background:#eef6ff;border:1px solid #d9e9ff;border-radius:14px;padding:18px;margin:22px 0}.callout h3{margin:0 0 6px}.callout p{margin:0;color:#33445f}.footer{text-align:center;color:var(--muted);padding:30px 20px;font-size:.86rem}.hidden{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.toc{position:relative;top:auto;max-height:none}.toc nav{display:grid;grid-template-columns:1fr 1fr;gap:2px}.bridge-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.hero{padding:34px 18px}.layout{padding:0 12px;margin:15px auto}.chapter-head,.chapter-body{padding:18px}.chapter h2{font-size:1.35rem}.toolbar{padding:10px 12px}.search{min-width:100%}.toc nav{grid-template-columns:1fr}}
+@media print{body{background:#fff;font-size:12px}.hero{background:#fff;color:#111;padding:10px 0}.hero p,.brand{color:#333}.sticky,.toc,.btn,.search{display:none!important}.layout{display:block;margin:0;padding:0}.chapter,.bridge{box-shadow:none;break-inside:avoid;border:1px solid #bbb}.chapter-head{background:#f3f3f3}.chapter h2{font-size:18px}pre{white-space:pre-wrap;overflow:visible;font-size:10px}.chapter{margin-bottom:12px}.footer{display:none}}
+</style>
+</head><body>
+<header class="hero"><div class="wrap"><div class="brand">SkyNetix Systems · Java Backend Development</div><h1>Java 17 Detailed Teaching Guide</h1><p>A trainer-ready reference for explaining Core Java concepts step by step—with definitions, practical code examples, expected results, common pitfalls and a bridge to backend development.</p><div class="chips"><span class="chip">18 Core Topics</span><span class="chip">Java 17</span><span class="chip">Examples + Output</span><span class="chip">Print / Save PDF</span></div></div></header>
+<div class="sticky"><div class="toolbar"><input id="search" class="search" type="search" placeholder="Search concepts, e.g. polymorphism, HashMap, thread…" aria-label="Search topics"><button class="btn" onclick="window.print()">Print / Save PDF</button><button class="btn" id="expandAll">Expand outputs</button><button class="btn" id="clearSearch">Clear search</button></div></div>
+<div class="layout"><aside class="toc"><h2>Course contents</h2><p class="small">Jump to a topic · use search to filter</p><nav id="tocNav"><a href="#topic-1">1. Java Operators</a><a href="#topic-2">2. Control Flow</a><a href="#topic-3">3. Arrays</a><a href="#topic-4">4. Methods</a><a href="#topic-5">5. Classes, Objects and Constructors</a><a href="#topic-6">6. Encapsulation</a><a href="#topic-7">7. Inheritance, Overriding and Polymorphism</a><a href="#topic-8">8. Abstraction, Abstract Classes and Interfaces</a><a href="#topic-9">9. Nested Classes</a><a href="#topic-10">10. Exception Handling</a><a href="#topic-11">11. Collections Framework</a><a href="#topic-12">12. Generics</a><a href="#topic-13">13. Java I/O and Files</a><a href="#topic-14">14. Stream Handling and Serialization</a><a href="#topic-15">15. Multithreading and Concurrency</a><a href="#topic-16">16. Lambdas and Functional Interfaces</a><a href="#topic-17">17. Java Stream API</a><a href="#topic-18">18. Reflection and Annotations</a><a href="#backend-bridge">Spring Boot bridge</a></nav></aside><main id="content"><section class="chapter" id="topic-1" data-search="1. java operators fundamentals operators perform calculations, compare values, combine conditions, manipulate bits and assign results. they are the building blocks of expressions.">
+<header class="chapter-head"><span class="eyebrow">Fundamentals · Topic 01</span><h2>1. Java Operators</h2><p>Operators perform calculations, compare values, combine conditions, manipulate bits and assign results. They are the building blocks of expressions.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>Arithmetic operators (+, -, *, /, %)</h3>
+<p>Used for numeric calculations. With integer operands, division discards the fractional part; the remainder operator is useful for divisibility and even/odd checks.</p>
+<div class="example-label">Java example</div>
+<pre><code>int a = 20, b = 6;
+System.out.println(a + b); // 26
+System.out.println(a / b); // 3, integer division
+System.out.println(a % b); // 2, remainder
+System.out.println(20.0 / 6.0); // 3.333...</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">26
+3
+2
+3.333...</pre></details>
+</article><article class="concept">
+<h3>Relational and equality operators</h3>
+<p>&lt;, &gt;, &lt;= and &gt;= compare magnitude. == and != compare primitive values; for objects, == checks whether references point to the same object. Use equals() for value equality when the class defines it.</p>
+<div class="example-label">Java example</div>
+<pre><code>int age = 21;
+System.out.println(age &gt;= 18); // true
+String x = new String(&quot;Java&quot;);
+String y = new String(&quot;Java&quot;);
+System.out.println(x == y);      // false: different objects
+System.out.println(x.equals(y)); // true: same text</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">true
+false
+true</pre></details>
+</article><article class="concept">
+<h3>Logical operators and short-circuiting</h3>
+<p>&amp;&amp; means AND, || means OR, and ! reverses a boolean. &amp;&amp; skips its right operand when the left is false; || skips its right operand when the left is true. This is called short-circuit evaluation.</p>
+<div class="example-label">Java example</div>
+<pre><code>int n = 0;
+if (n != 0 &amp;&amp; 10 / n &gt; 1) {
+    System.out.println(&quot;will not run&quot;);
+}
+System.out.println(true || expensiveCheck());</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">The division is safely skipped; expensiveCheck() is not called.</pre></details>
+</article><article class="concept">
+<h3>Increment, assignment, ternary and bitwise</h3>
+<p>++x increments before its value is used; x++ uses the old value then increments. Compound assignments include += and *=. The ternary operator selects one of two values. Bitwise operators work on individual bits.</p>
+<div class="example-label">Java example</div>
+<pre><code>int count = 5;
+int before = count++; // before=5, count=6
+int after = ++count;  // after=7, count=7
+String label = count &gt;= 7 ? &quot;ready&quot; : &quot;waiting&quot;;
+int flags = 5 &amp; 3; // 0101 &amp; 0011 = 0001 -&gt; 1</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">before=5, after=7, label=ready, flags=1</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>Use parentheses to make expressions readable. Avoid clever expressions such as i++ + ++i in teaching or production code; they are legal in some cases but unnecessarily confusing.</p></aside></div>
+</section><section class="chapter" id="topic-2" data-search="2. control flow fundamentals control-flow statements determine which statements execute and how many times they execute.">
+<header class="chapter-head"><span class="eyebrow">Fundamentals · Topic 02</span><h2>2. Control Flow</h2><p>Control-flow statements determine which statements execute and how many times they execute.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>if / else if / else</h3>
+<p>Use if when a block should run only if a boolean condition is true. else if tests another condition; else handles the remaining cases. Order matters when conditions overlap.</p>
+<div class="example-label">Java example</div>
+<pre><code>int score = 82;
+if (score &gt;= 90) {
+    System.out.println(&quot;A&quot;);
+} else if (score &gt;= 75) {
+    System.out.println(&quot;B&quot;);
+} else {
+    System.out.println(&quot;Needs practice&quot;);
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">B</pre></details>
+</article><article class="concept">
+<h3>switch statement and expression</h3>
+<p>switch selects a branch based on a value. Modern switch expressions can return a value and use -&gt; labels, avoiding accidental fall-through.</p>
+<div class="example-label">Java example</div>
+<pre><code>int day = 6;
+String type = switch (day) {
+    case 1, 7 -&gt; &quot;Weekend&quot;;
+    case 2, 3, 4, 5, 6 -&gt; &quot;Weekday&quot;;
+    default -&gt; &quot;Invalid&quot;;
+};
+System.out.println(type);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Weekday</pre></details>
+</article><article class="concept">
+<h3>for, while and do-while loops</h3>
+<p>for is convenient when initialization, condition and update are related. while repeats while a condition remains true. do-while always executes its body at least once.</p>
+<div class="example-label">Java example</div>
+<pre><code>for (int i = 1; i &lt;= 3; i++) {
+    System.out.println(i);
+}
+int tries = 0;
+do {
+    tries++;
+} while (tries &lt; 1);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">1
+2
+3
+tries is 1</pre></details>
+</article><article class="concept">
+<h3>break, continue and enhanced for</h3>
+<p>break exits the nearest loop or switch. continue skips to the next iteration. Enhanced for iterates over arrays and Iterable collections without an index.</p>
+<div class="example-label">Java example</div>
+<pre><code>int[] values = {2, 4, 7, 8};
+for (int value : values) {
+    if (value == 7) continue;
+    System.out.println(value);
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">2
+4
+8</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>Always identify the loop&#x27;s progress condition. A loop whose condition never becomes false can run forever.</p></aside></div>
+</section><section class="chapter" id="topic-3" data-search="3. arrays fundamentals an array stores a fixed number of elements of one component type. its length is fixed after creation and indexing starts at zero.">
+<header class="chapter-head"><span class="eyebrow">Fundamentals · Topic 03</span><h2>3. Arrays</h2><p>An array stores a fixed number of elements of one component type. Its length is fixed after creation and indexing starts at zero.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>Declaration, creation and initialization</h3>
+<p>The variable holds a reference to an array object. new allocates the array; elements receive default values (0, false, or null) unless initialized explicitly.</p>
+<div class="example-label">Java example</div>
+<pre><code>int[] scores = new int[3];
+scores[0] = 85;
+scores[1] = 90;
+scores[2] = 78;
+System.out.println(scores.length);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">3</pre></details>
+</article><article class="concept">
+<h3>Iteration and bounds</h3>
+<p>Valid indices are 0 through length-1. Accessing an invalid index throws ArrayIndexOutOfBoundsException. Use a classic for loop when the index is needed and enhanced for when only values are needed.</p>
+<div class="example-label">Java example</div>
+<pre><code>int[] nums = {10, 20, 30};
+for (int i = 0; i &lt; nums.length; i++) {
+    System.out.println(i + &quot; -&gt; &quot; + nums[i]);
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">0 -&gt; 10
+1 -&gt; 20
+2 -&gt; 30</pre></details>
+</article><article class="concept">
+<h3>Two-dimensional and jagged arrays</h3>
+<p>A 2D Java array is an array whose elements are references to other arrays. Rows can have different lengths, so Java arrays are technically jagged.</p>
+<div class="example-label">Java example</div>
+<pre><code>int[][] matrix = {
+    {1, 2, 3},
+    {4, 5},
+};
+System.out.println(matrix[1][0]);
+System.out.println(matrix[0].length);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">4
+3</pre></details>
+</article><article class="concept">
+<h3>Searching, sorting and copying</h3>
+<p>Arrays utility methods provide sorting and copying. Arrays.sort changes the original array. Arrays.copyOf creates a separate array with the requested length.</p>
+<div class="example-label">Java example</div>
+<pre><code>import java.util.Arrays;
+int[] data = {9, 2, 5};
+Arrays.sort(data);
+int[] copy = Arrays.copyOf(data, data.length);
+System.out.println(Arrays.toString(data));</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">[2, 5, 9]</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>Arrays are objects. Assigning int[] b = a copies the reference, not the contents; both variables then refer to the same array.</p></aside></div>
+</section><section class="chapter" id="topic-4" data-search="4. methods methods &amp; oop a method names a reusable operation. it can accept input through parameters and send a result back using return.">
+<header class="chapter-head"><span class="eyebrow">Methods &amp; OOP · Topic 04</span><h2>4. Methods</h2><p>A method names a reusable operation. It can accept input through parameters and send a result back using return.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>Method declaration and invocation</h3>
+<p>A method declaration includes modifiers, return type, name, parameters and body. void means the method does not return a value. Calling a method transfers control to its body.</p>
+<div class="example-label">Java example</div>
+<pre><code>static void greet() {
+    System.out.println(&quot;Hello Java&quot;);
+}
+// call it:
+greet();</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Hello Java</pre></details>
+</article><article class="concept">
+<h3>Parameters, arguments and return</h3>
+<p>Parameters are variables in the declaration; arguments are values supplied by the caller. return exits the method and optionally provides a value.</p>
+<div class="example-label">Java example</div>
+<pre><code>static int rectangleArea(int length, int width) {
+    return length * width;
+}
+int area = rectangleArea(5, 3);
+System.out.println(area);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">15</pre></details>
+</article><article class="concept">
+<h3>Overloading and varargs</h3>
+<p>Overloading uses the same method name with different parameter lists. Return type alone cannot distinguish overloads. varargs (T...) accepts zero or more values and is treated as an array inside the method.</p>
+<div class="example-label">Java example</div>
+<pre><code>static int add(int a, int b) { return a + b; }
+static int add(int a, int b, int c) { return a + b + c; }
+static int total(int... values) {
+    int sum = 0;
+    for (int v : values) sum += v;
+    return sum;
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">add(2,3) returns 5; total(1,2,3) returns 6.</pre></details>
+</article><article class="concept">
+<h3>Java is pass-by-value</h3>
+<p>Java always passes copies of values. For an object argument, the copied value is the reference. A method can mutate the referenced object, but assigning a new reference to its parameter does not change the caller&#x27;s variable.</p>
+<div class="example-label">Java example</div>
+<pre><code>static void change(int[] a) { a[0] = 99; }
+int[] data = {1, 2};
+change(data);
+System.out.println(data[0]);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">99</pre></details>
+</article><article class="concept">
+<h3>Recursion and static/instance methods</h3>
+<p>A recursive method calls itself and needs a base case. A static method belongs to the class; an instance method is called on an object and can use that object&#x27;s state.</p>
+<div class="example-label">Java example</div>
+<pre><code>static int factorial(int n) {
+    if (n &lt;= 1) return 1; // base case
+    return n * factorial(n - 1);
+}
+System.out.println(factorial(5));</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">120</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>Keep methods focused on one responsibility. Validate inputs and avoid methods that are so long that students cannot explain them in one breath.</p></aside></div>
+</section><section class="chapter" id="topic-5" data-search="5. classes, objects and constructors methods &amp; oop a class defines a type; an object is a runtime instance of that type. fields represent state and methods represent behavior.">
+<header class="chapter-head"><span class="eyebrow">Methods &amp; OOP · Topic 05</span><h2>5. Classes, Objects and Constructors</h2><p>A class defines a type; an object is a runtime instance of that type. Fields represent state and methods represent behavior.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>Class and object</h3>
+<p>A class is a blueprint containing fields, constructors and methods. new creates an object and returns a reference to it.</p>
+<div class="example-label">Java example</div>
+<pre><code>class Student {
+    String name;
+    void introduce() {
+        System.out.println(&quot;Hi, I am &quot; + name);
+    }
+}
+Student s = new Student();
+s.name = &quot;Asha&quot;;
+s.introduce();</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Hi, I am Asha</pre></details>
+</article><article class="concept">
+<h3>Constructors and this</h3>
+<p>A constructor initializes a newly created object. It has the class name and no return type. this refers to the current object and is often used to distinguish fields from parameters.</p>
+<div class="example-label">Java example</div>
+<pre><code>class Student {
+    private String name;
+    Student(String name) {
+        this.name = name;
+    }
+}
+Student s = new Student(&quot;Ravi&quot;);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">The Student object is initialized with name Ravi.</pre></details>
+</article><article class="concept">
+<h3>Constructor overloading and chaining</h3>
+<p>A class can have multiple constructors with different parameter lists. this(...) calls another constructor in the same class and must be the first statement in the constructor.</p>
+<div class="example-label">Java example</div>
+<pre><code>class Point {
+    int x, y;
+    Point() { this(0, 0); }
+    Point(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">new Point() creates a point at (0,0).</pre></details>
+</article><article class="concept">
+<h3>static members and object identity</h3>
+<p>A static field is shared by the class&#x27;s instances. An instance field belongs to each object. Each object has its own state unless a field is static.</p>
+<div class="example-label">Java example</div>
+<pre><code>class VisitCounter {
+    static int total;
+    VisitCounter() { total++; }
+}
+new VisitCounter();
+new VisitCounter();
+System.out.println(VisitCounter.total);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">2</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>Prefer private fields and constructors that establish valid state. Avoid exposing mutable fields directly in production classes.</p></aside></div>
+</section><section class="chapter" id="topic-6" data-search="6. encapsulation methods &amp; oop encapsulation keeps an object&#x27;s internal state protected and exposes a controlled public api. it helps enforce business rules.">
+<header class="chapter-head"><span class="eyebrow">Methods &amp; OOP · Topic 06</span><h2>6. Encapsulation</h2><p>Encapsulation keeps an object&#x27;s internal state protected and exposes a controlled public API. It helps enforce business rules.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>Access modifiers</h3>
+<p>public is accessible broadly; private is accessible only inside the declaring class; protected is accessible in the package and through subclass rules; package-private (no modifier) is package-scoped.</p>
+<div class="example-label">Java example</div>
+<pre><code>public class BankAccount {
+    private double balance;
+    public double getBalance() { return balance; }
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">External code cannot directly write account.balance.</pre></details>
+</article><article class="concept">
+<h3>Getters, setters and validation</h3>
+<p>A getter exposes a value; a setter can validate before changing it. Not every field needs a setter—immutable or read-only properties may expose only a getter.</p>
+<div class="example-label">Java example</div>
+<pre><code>class User {
+    private String email;
+    public void setEmail(String email) {
+        if (email == null || !email.contains(&quot;@&quot;))
+            throw new IllegalArgumentException(&quot;Invalid email&quot;);
+        this.email = email;
+    }
+    public String getEmail() { return email; }
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Invalid values are rejected at the class boundary.</pre></details>
+</article><article class="concept">
+<h3>Immutable objects</h3>
+<p>An immutable object cannot change its observable state after construction. Use private final fields, initialize them in a constructor, and avoid leaking mutable internal objects.</p>
+<div class="example-label">Java example</div>
+<pre><code>final class Money {
+    private final int paise;
+    Money(int paise) { this.paise = paise; }
+    public int getPaise() { return paise; }
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Once created, a Money object&#x27;s paise value cannot be reassigned.</pre></details>
+</article><article class="concept">
+<h3>Encapsulation in backend design</h3>
+<p>A domain object should own invariants. For example, an account should prevent withdrawal beyond the available balance rather than letting every caller implement the rule.</p>
+<div class="example-label">Java example</div>
+<pre><code>class Account {
+    private int balance;
+    Account(int opening) { if (opening &lt; 0) throw new IllegalArgumentException(); balance = opening; }
+    void withdraw(int amount) {
+        if (amount &lt;= 0 || amount &gt; balance) throw new IllegalArgumentException(&quot;Invalid withdrawal&quot;);
+        balance -= amount;
+    }
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Business validation is centralized in Account.</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>Encapsulation is not just getters and setters. The real goal is to protect invariants and prevent invalid state.</p></aside></div>
+</section><section class="chapter" id="topic-7" data-search="7. inheritance, overriding and polymorphism methods &amp; oop inheritance models an is-a relationship. polymorphism allows code to work with a parent type while invoking behavior specific to the actual object.">
+<header class="chapter-head"><span class="eyebrow">Methods &amp; OOP · Topic 07</span><h2>7. Inheritance, Overriding and Polymorphism</h2><p>Inheritance models an is-a relationship. Polymorphism allows code to work with a parent type while invoking behavior specific to the actual object.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>extends and super</h3>
+<p>A subclass inherits accessible members from a superclass. super can call a parent constructor or access a parent implementation. Java classes have single class inheritance.</p>
+<div class="example-label">Java example</div>
+<pre><code>class Employee {
+    Employee(String name) { System.out.println(&quot;Employee: &quot; + name); }
+}
+class Developer extends Employee {
+    Developer(String name) { super(name); }
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Creating Developer instance first invokes Employee constructor.</pre></details>
+</article><article class="concept">
+<h3>Method overriding</h3>
+<p>A subclass provides a compatible implementation of an inherited instance method. @Override asks the compiler to verify that the method truly overrides a parent method.</p>
+<div class="example-label">Java example</div>
+<pre><code>class Animal {
+    void speak() { System.out.println(&quot;sound&quot;); }
+}
+class Dog extends Animal {
+    @Override void speak() { System.out.println(&quot;woof&quot;); }
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">A Dog&#x27;s speak() prints woof.</pre></details>
+</article><article class="concept">
+<h3>Runtime polymorphism and dynamic dispatch</h3>
+<p>A parent reference can point to a child object. The implementation selected for an overridden instance method depends on the runtime object, not the reference&#x27;s declared type.</p>
+<div class="example-label">Java example</div>
+<pre><code>Animal animal = new Dog();
+animal.speak();</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">woof</pre></details>
+</article><article class="concept">
+<h3>Overloading vs overriding</h3>
+<p>Overloading is compile-time selection based on parameter lists. Overriding is runtime dispatch for an inherited instance method. Static methods are hidden, not overridden; fields are not polymorphic.</p>
+<div class="example-label">Java example</div>
+<pre><code>class Printer {
+    void print(int n) { }
+    void print(String s) { } // overload
+}
+class FancyPrinter extends Printer {
+    @Override void print(int n) { } // override
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">The two print signatures are overloads; FancyPrinter&#x27;s int version overrides the parent method.</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>Use inheritance only for a true is-a relationship. Prefer composition when one object simply uses another object&#x27;s capability.</p></aside></div>
+</section><section class="chapter" id="topic-8" data-search="8. abstraction, abstract classes and interfaces methods &amp; oop abstraction exposes what a component does while hiding unnecessary implementation details. abstract classes and interfaces provide different ways to define contracts.">
+<header class="chapter-head"><span class="eyebrow">Methods &amp; OOP · Topic 08</span><h2>8. Abstraction, Abstract Classes and Interfaces</h2><p>Abstraction exposes what a component does while hiding unnecessary implementation details. Abstract classes and interfaces provide different ways to define contracts.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>Abstract class</h3>
+<p>An abstract class cannot be instantiated directly. It can contain state, constructors, concrete methods and abstract methods that subclasses must implement.</p>
+<div class="example-label">Java example</div>
+<pre><code>abstract class Payment {
+    abstract void pay(int amount);
+    void receipt() { System.out.println(&quot;Receipt created&quot;); }
+}
+class CardPayment extends Payment {
+    @Override void pay(int amount) { System.out.println(&quot;Card: &quot; + amount); }
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">CardPayment must implement pay().</pre></details>
+</article><article class="concept">
+<h3>Interface as a contract</h3>
+<p>An interface describes capabilities. A class can implement multiple interfaces. Interfaces can contain abstract methods, constants, default methods and static methods.</p>
+<div class="example-label">Java example</div>
+<pre><code>interface Notifier {
+    void send(String message);
+}
+class EmailNotifier implements Notifier {
+    public void send(String message) {
+        System.out.println(&quot;Email: &quot; + message);
+    }
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">EmailNotifier promises to implement send(String).</pre></details>
+</article><article class="concept">
+<h3>Choosing abstract class or interface</h3>
+<p>Use an interface for a capability or role that unrelated classes can share. Use an abstract class when related subclasses need common state or shared implementation. A class can extend one class and implement many interfaces.</p>
+<div class="example-label">Java example</div>
+<pre><code>interface Exportable { byte[] export(); }
+abstract class Report {
+    protected final String title;
+    Report(String title) { this.title = title; }
+}
+class PdfReport extends Report implements Exportable {
+    PdfReport(String title) { super(title); }
+    public byte[] export() { return title.getBytes(); }
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">PdfReport inherits report state and implements the export contract.</pre></details>
+</article><article class="concept">
+<h3>Dependency inversion example</h3>
+<p>Program to an interface so implementation can be replaced, tested or configured without changing the consumer.</p>
+<div class="example-label">Java example</div>
+<pre><code>class Checkout {
+    private final Notifier notifier;
+    Checkout(Notifier notifier) { this.notifier = notifier; }
+    void complete() { notifier.send(&quot;Order completed&quot;); }
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Checkout can receive EmailNotifier or another Notifier implementation.</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>Abstraction is a design tool: keep callers dependent on stable contracts, not implementation details.</p></aside></div>
+</section><section class="chapter" id="topic-9" data-search="9. nested classes methods &amp; oop a nested class is declared inside another class. different forms express different relationships and have different access to the enclosing object.">
+<header class="chapter-head"><span class="eyebrow">Methods &amp; OOP · Topic 09</span><h2>9. Nested Classes</h2><p>A nested class is declared inside another class. Different forms express different relationships and have different access to the enclosing object.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>Static nested class</h3>
+<p>A static nested class does not need an instance of the outer class. It can directly access static members of the outer class and can access private members through normal Java access rules.</p>
+<div class="example-label">Java example</div>
+<pre><code>class Outer {
+    static class Helper {
+        void run() { System.out.println(&quot;helper&quot;); }
+    }
+}
+new Outer.Helper().run();</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">helper</pre></details>
+</article><article class="concept">
+<h3>Non-static inner class</h3>
+<p>An inner class is associated with an enclosing object and can access that object&#x27;s instance members. Create it using outerObject.new Inner().</p>
+<div class="example-label">Java example</div>
+<pre><code>class Outer {
+    private String value = &quot;outer state&quot;;
+    class Inner { void show() { System.out.println(value); } }
+}
+Outer outer = new Outer();
+outer.new Inner().show();</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">outer state</pre></details>
+</article><article class="concept">
+<h3>Local and anonymous classes</h3>
+<p>A local class is declared inside a method. An anonymous class is an unnamed one-off implementation of a class or interface, often used when adapting to an API.</p>
+<div class="example-label">Java example</div>
+<pre><code>Runnable task = new Runnable() {
+    @Override public void run() {
+        System.out.println(&quot;running&quot;);
+    }
+};
+task.run();</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">running</pre></details>
+</article><article class="concept">
+<h3>Lambda vs anonymous class</h3>
+<p>For a functional interface, a lambda is usually shorter and has different this semantics: this in a lambda refers to the enclosing instance, while this in an anonymous class refers to the anonymous object.</p>
+<div class="example-label">Java example</div>
+<pre><code>Runnable task = () -&gt; System.out.println(&quot;lambda task&quot;);
+task.run();</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">lambda task</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>Use nested classes when the helper type is tightly related to the outer type. Avoid deep nesting that makes code hard to navigate.</p></aside></div>
+</section><section class="chapter" id="topic-10" data-search="10. exception handling reliability exceptions represent abnormal conditions. java uses exception objects to transfer failure information up the call stack.">
+<header class="chapter-head"><span class="eyebrow">Reliability · Topic 10</span><h2>10. Exception Handling</h2><p>Exceptions represent abnormal conditions. Java uses exception objects to transfer failure information up the call stack.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>try, catch and finally</h3>
+<p>Put risky operations in try. catch handles a compatible exception type. finally normally runs whether the try succeeds or fails and is commonly used for cleanup; try-with-resources is preferred for closeable resources.</p>
+<div class="example-label">Java example</div>
+<pre><code>try {
+    int result = 10 / 0;
+} catch (ArithmeticException ex) {
+    System.out.println(&quot;Cannot divide by zero&quot;);
+} finally {
+    System.out.println(&quot;cleanup&quot;);
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Cannot divide by zero
+cleanup</pre></details>
+</article><article class="concept">
+<h3>Checked vs unchecked exceptions</h3>
+<p>Checked exceptions must be caught or declared with throws. RuntimeException and its subclasses are unchecked; they often indicate invalid input, programming errors or violated preconditions.</p>
+<div class="example-label">Java example</div>
+<pre><code>static String readConfig() throws java.io.IOException {
+    return java.nio.file.Files.readString(java.nio.file.Path.of(&quot;app.properties&quot;));
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">The caller must handle or declare IOException.</pre></details>
+</article><article class="concept">
+<h3>throw, throws and custom exceptions</h3>
+<p>throw raises an exception object now. throws declares possible checked exceptions in a method signature. Custom exceptions can express domain-specific failure conditions.</p>
+<div class="example-label">Java example</div>
+<pre><code>class InsufficientFundsException extends Exception {
+    InsufficientFundsException(String message) { super(message); }
+}
+static void withdraw(int balance, int amount) throws InsufficientFundsException {
+    if (amount &gt; balance) throw new InsufficientFundsException(&quot;Balance too low&quot;);
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">A caller can catch InsufficientFundsException and explain the business failure.</pre></details>
+</article><article class="concept">
+<h3>Try-with-resources and exception quality</h3>
+<p>Resources implementing AutoCloseable are closed automatically. Catch exceptions at a layer that can recover, translate or add useful context. Don&#x27;t silently swallow exceptions or catch Exception everywhere.</p>
+<div class="example-label">Java example</div>
+<pre><code>try (var reader = java.nio.file.Files.newBufferedReader(java.nio.file.Path.of(&quot;notes.txt&quot;))) {
+    System.out.println(reader.readLine());
+} catch (java.io.IOException ex) {
+    throw new IllegalStateException(&quot;Unable to read notes&quot;, ex);
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">The reader closes automatically; the cause is preserved.</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>Use exceptions for exceptional failures, not normal control flow. Preserve the original cause when wrapping an exception.</p></aside></div>
+</section><section class="chapter" id="topic-11" data-search="11. collections framework collections &amp; generics collections provide resizable, reusable data structures. choose a collection based on ordering, uniqueness, lookup and concurrency requirements.">
+<header class="chapter-head"><span class="eyebrow">Collections &amp; Generics · Topic 11</span><h2>11. Collections Framework</h2><p>Collections provide resizable, reusable data structures. Choose a collection based on ordering, uniqueness, lookup and concurrency requirements.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>List: ArrayList and LinkedList</h3>
+<p>List preserves sequence and permits duplicates. ArrayList offers fast indexed access and is the common default. LinkedList has node-based costs and is rarely the best default for general list work.</p>
+<div class="example-label">Java example</div>
+<pre><code>List&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add(&quot;Asha&quot;);
+names.add(&quot;Ravi&quot;);
+names.add(&quot;Asha&quot;);
+System.out.println(names.get(1));
+System.out.println(names.size());</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Ravi
+3</pre></details>
+</article><article class="concept">
+<h3>Set: uniqueness</h3>
+<p>Set prevents duplicate elements according to equals/hashCode. HashSet gives no iteration-order guarantee; LinkedHashSet preserves insertion order; TreeSet keeps sorted order.</p>
+<div class="example-label">Java example</div>
+<pre><code>Set&lt;String&gt; skills = new LinkedHashSet&lt;&gt;();
+skills.add(&quot;Java&quot;);
+skills.add(&quot;AWS&quot;);
+skills.add(&quot;Java&quot;);
+System.out.println(skills);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">[Java, AWS]</pre></details>
+</article><article class="concept">
+<h3>Map: key-value lookup</h3>
+<p>Map stores unique keys mapped to values. HashMap is a common default; LinkedHashMap preserves insertion order; TreeMap sorts keys. Map is not a subtype of Collection.</p>
+<div class="example-label">Java example</div>
+<pre><code>Map&lt;String, Integer&gt; scores = new HashMap&lt;&gt;();
+scores.put(&quot;Asha&quot;, 90);
+scores.put(&quot;Ravi&quot;, 82);
+System.out.println(scores.get(&quot;Asha&quot;));
+System.out.println(scores.getOrDefault(&quot;Neha&quot;, 0));</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">90
+0</pre></details>
+</article><article class="concept">
+<h3>Queue, Deque, iteration and sorting</h3>
+<p>Queue models items waiting for processing. Deque supports both ends. Iterator allows safe removal while iterating. Comparator defines custom ordering for sorting.</p>
+<div class="example-label">Java example</div>
+<pre><code>Queue&lt;String&gt; jobs = new ArrayDeque&lt;&gt;();
+jobs.offer(&quot;job-1&quot;);
+jobs.offer(&quot;job-2&quot;);
+System.out.println(jobs.poll());
+List&lt;Integer&gt; values = new ArrayList&lt;&gt;(List.of(5, 1, 3));
+values.sort(Comparator.naturalOrder());</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">job-1; values becomes [1, 3, 5]</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>When teaching, compare List vs Set vs Map using a real use case: ordered history, unique tags, and ID-to-record lookup.</p></aside></div>
+</section><section class="chapter" id="topic-12" data-search="12. generics collections &amp; generics generics parameterize types so the compiler can enforce type safety and reduce casts. type parameters are usually named t, e, k and v.">
+<header class="chapter-head"><span class="eyebrow">Collections &amp; Generics · Topic 12</span><h2>12. Generics</h2><p>Generics parameterize types so the compiler can enforce type safety and reduce casts. Type parameters are usually named T, E, K and V.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>Generic class and type safety</h3>
+<p>A generic class declares a type parameter and uses it for fields or methods. The compiler prevents putting the wrong type into a parameterized instance.</p>
+<div class="example-label">Java example</div>
+<pre><code>class Box&lt;T&gt; {
+    private T value;
+    void set(T value) { this.value = value; }
+    T get() { return value; }
+}
+Box&lt;String&gt; box = new Box&lt;&gt;();
+box.set(&quot;Java&quot;);
+String text = box.get();</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">The value comes back as String without a cast.</pre></details>
+</article><article class="concept">
+<h3>Generic methods</h3>
+<p>A method can declare its own type parameter before the return type. The compiler often infers the type from arguments.</p>
+<div class="example-label">Java example</div>
+<pre><code>static &lt;T&gt; T first(T a, T b) { return a; }
+String chosen = first(&quot;Spring&quot;, &quot;Boot&quot;);
+Integer number = first(10, 20);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">T is inferred as String and Integer for the two calls.</pre></details>
+</article><article class="concept">
+<h3>Bounds and wildcards</h3>
+<p>T extends Number restricts the type argument. ? extends T is useful for reading values from a producer; ? super T is useful for writing values to a consumer. This is the PECS rule: Producer Extends, Consumer Super.</p>
+<div class="example-label">Java example</div>
+<pre><code>static double sum(List&lt;? extends Number&gt; values) {
+    double total = 0;
+    for (Number n : values) total += n.doubleValue();
+    return total;
+}
+static void addInts(List&lt;? super Integer&gt; out) {
+    out.add(10);
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">sum accepts List&lt;Integer&gt;, List&lt;Double&gt;, etc.; addInts accepts List&lt;Integer&gt;, List&lt;Number&gt; or List&lt;Object&gt;.</pre></details>
+</article><article class="concept">
+<h3>Type erasure and limitations</h3>
+<p>Java implements generics primarily through type erasure. Generic type information is not fully available at runtime, so you cannot write new T() or create new T[]. Primitive type arguments are not allowed; use wrappers such as Integer.</p>
+<div class="example-label">Java example</div>
+<pre><code>List&lt;String&gt; names = new ArrayList&lt;&gt;();
+// names.add(42); // compile-time error
+names.add(&quot;Asha&quot;);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">The compiler catches the type mismatch before the program runs.</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>Teach generic signatures by reading them aloud: List&lt;? extends Number&gt; means a list of some unknown subtype of Number.</p></aside></div>
+</section><section class="chapter" id="topic-13" data-search="13. java i/o and files i/o &amp; concurrency i/o apis read and write data. byte streams handle binary data; character readers and writers handle text with character encoding.">
+<header class="chapter-head"><span class="eyebrow">I/O &amp; Concurrency · Topic 13</span><h2>13. Java I/O and Files</h2><p>I/O APIs read and write data. Byte streams handle binary data; character readers and writers handle text with character encoding.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>Byte streams vs character streams</h3>
+<p>InputStream/OutputStream work with bytes. Reader/Writer work with characters. Use byte streams for images or binary files and character APIs for text.</p>
+<div class="example-label">Java example</div>
+<pre><code>try (var in = new java.io.FileInputStream(&quot;photo.jpg&quot;)) {
+    int firstByte = in.read();
+    System.out.println(firstByte);
+} catch (java.io.IOException ex) {
+    ex.printStackTrace();
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">The first byte is printed as an integer from 0 to 255, or -1 at end of stream.</pre></details>
+</article><article class="concept">
+<h3>Buffered I/O</h3>
+<p>Buffered streams reduce expensive underlying reads/writes by accumulating data in memory. Wrapping a stream is called decoration; each wrapper adds behavior.</p>
+<div class="example-label">Java example</div>
+<pre><code>try (var reader = new java.io.BufferedReader(
+        java.nio.file.Files.newBufferedReader(java.nio.file.Path.of(&quot;input.txt&quot;)))) {
+    String line;
+    while ((line = reader.readLine()) != null) {
+        System.out.println(line);
+    }
+} catch (java.io.IOException ex) {
+    throw new RuntimeException(ex);
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Each line is read until readLine() returns null.</pre></details>
+</article><article class="concept">
+<h3>Path and Files (modern NIO)</h3>
+<p>Path represents a filesystem path; Files provides utility methods for creating directories, reading/writing text, copying and checking files. Prefer Path/Files for modern file operations.</p>
+<div class="example-label">Java example</div>
+<pre><code>Path path = Path.of(&quot;output&quot;, &quot;message.txt&quot;);
+Files.createDirectories(path.getParent());
+Files.writeString(path, &quot;Hello file&quot;, StandardCharsets.UTF_8);
+String content = Files.readString(path, StandardCharsets.UTF_8);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">The text is written and then read back as UTF-8.</pre></details>
+</article><article class="concept">
+<h3>Data streams and serialization</h3>
+<p>DataInputStream/DataOutputStream read and write primitive values in a defined binary format; read in the same order and type as written. Java object serialization exists but is often avoided for public APIs and long-lived interchange formats.</p>
+<div class="example-label">Java example</div>
+<pre><code>try (var out = new DataOutputStream(new FileOutputStream(&quot;data.bin&quot;))) {
+    out.writeInt(101);
+    out.writeUTF(&quot;SkyNetix&quot;);
+}
+try (var in = new DataInputStream(new FileInputStream(&quot;data.bin&quot;))) {
+    int id = in.readInt();
+    String name = in.readUTF();
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Read int first, then UTF string, matching the write order.</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>Use try-with-resources for closeable I/O objects. For text, explicitly choose UTF-8 instead of relying on a machine&#x27;s default charset.</p></aside></div>
+</section><section class="chapter" id="topic-14" data-search="14. stream handling and serialization i/o &amp; concurrency streams are pipelines for processing data. java i/o stream chains compose behavior; java stream api pipelines transform collections. these are different uses of the word stream.">
+<header class="chapter-head"><span class="eyebrow">I/O &amp; Concurrency · Topic 14</span><h2>14. Stream Handling and Serialization</h2><p>Streams are pipelines for processing data. Java I/O stream chains compose behavior; Java Stream API pipelines transform collections. These are different uses of the word stream.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>Chaining I/O streams</h3>
+<p>Wrap one stream with another to add buffering, typed data operations, compression, encryption or counting. The outermost wrapper is used by the application.</p>
+<div class="example-label">Java example</div>
+<pre><code>try (DataOutputStream out = new DataOutputStream(
+        new BufferedOutputStream(new FileOutputStream(&quot;data.bin&quot;)))) {
+    out.writeInt(7);
+    out.writeUTF(&quot;Java&quot;);
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">The buffered output is closed and flushed automatically.</pre></details>
+</article><article class="concept">
+<h3>Decorator pattern in stream wrappers</h3>
+<p>FilterInputStream and related wrappers delegate to another stream and add behavior. A custom counting stream can override read() and increment a counter for each byte consumed.</p>
+<div class="example-label">Java example</div>
+<pre><code>class CountingInputStream extends FilterInputStream {
+    long count;
+    CountingInputStream(InputStream in) { super(in); }
+    @Override public int read() throws IOException {
+        int b = super.read();
+        if (b != -1) count++;
+        return b;
+    }
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">The wrapper counts bytes while preserving the underlying stream behavior.</pre></details>
+</article><article class="concept">
+<h3>Object serialization</h3>
+<p>Serializable marks an object as eligible for Java serialization. ObjectOutputStream writes an object graph; ObjectInputStream reconstructs it. serialVersionUID helps identify compatible class versions.</p>
+<div class="example-label">Java example</div>
+<pre><code>class Person implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private final String name;
+    Person(String name) { this.name = name; }
+}
+// Use ObjectOutputStream.writeObject(person) to serialize.</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">For modern service APIs, JSON or Protocol Buffers are usually better choices.</pre></details>
+</article><article class="concept">
+<h3>Security and compatibility</h3>
+<p>Never deserialize untrusted Java serialized data casually: deserialization can instantiate object graphs and create security risks. Prefer explicit schemas, validation and trusted formats.</p>
+<div class="example-label">Java example</div>
+<pre><code>// Prefer explicit DTO serialization, e.g. JSON:
+record PersonDto(String name) {}
+// A JSON library can serialize this record to a stable API representation.</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Use an explicit data contract and validate incoming values.</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>Explain that java.io streams carry bytes/characters, while java.util.stream.Stream is a lazy processing pipeline. They are not the same API.</p></aside></div>
+</section><section class="chapter" id="topic-15" data-search="15. multithreading and concurrency i/o &amp; concurrency concurrency lets tasks make progress independently. threads share heap memory, so shared mutable state must be coordinated carefully.">
+<header class="chapter-head"><span class="eyebrow">I/O &amp; Concurrency · Topic 15</span><h2>15. Multithreading and Concurrency</h2><p>Concurrency lets tasks make progress independently. Threads share heap memory, so shared mutable state must be coordinated carefully.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>Thread, Runnable and start vs run</h3>
+<p>A Thread represents an execution thread. Runnable describes a task. Calling start() asks the JVM to create concurrent execution; calling run() directly is an ordinary method call on the current thread.</p>
+<div class="example-label">Java example</div>
+<pre><code>Runnable task = () -&gt; System.out.println(Thread.currentThread().getName());
+Thread worker = new Thread(task, &quot;worker-1&quot;);
+worker.start(); // concurrent execution
+worker.join();  // main waits for completion</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">The task prints worker-1; join waits for it.</pre></details>
+</article><article class="concept">
+<h3>Race condition and synchronized</h3>
+<p>A race condition occurs when the result depends on timing between threads. value++ is not atomic: it reads, adds and writes. synchronized provides mutual exclusion and memory visibility for the same monitor.</p>
+<div class="example-label">Java example</div>
+<pre><code>class Counter {
+    private int value;
+    synchronized void increment() { value++; }
+    synchronized int get() { return value; }
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Two threads incrementing 10,000 times each should produce 20,000 with synchronization.</pre></details>
+</article><article class="concept">
+<h3>volatile, atomic classes and locks</h3>
+<p>volatile makes reads/writes visible and prevents certain reorderings, but it does not make compound operations like count++ atomic. AtomicInteger provides atomic updates. Lock classes offer more flexible locking.</p>
+<div class="example-label">Java example</div>
+<pre><code>AtomicInteger counter = new AtomicInteger();
+counter.incrementAndGet();
+System.out.println(counter.get());</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">1</pre></details>
+</article><article class="concept">
+<h3>ExecutorService, Callable and Future</h3>
+<p>Executors manages worker pools. Runnable returns no result; Callable returns a result and may throw checked exceptions. submit returns a Future; get waits for the result.</p>
+<div class="example-label">Java example</div>
+<pre><code>ExecutorService pool = Executors.newFixedThreadPool(2);
+try {
+    Future&lt;Integer&gt; result = pool.submit(() -&gt; 20 * 2);
+    System.out.println(result.get());
+} finally {
+    pool.shutdown();
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">40</pre></details>
+</article><article class="concept">
+<h3>Interruption and thread safety</h3>
+<p>Interruption is a cooperative cancellation signal. When InterruptedException is caught and cannot be propagated, restore the interrupt flag with Thread.currentThread().interrupt(). Avoid shared mutable state when possible.</p>
+<div class="example-label">Java example</div>
+<pre><code>try {
+    Thread.sleep(1000);
+} catch (InterruptedException ex) {
+    Thread.currentThread().interrupt();
+    return; // stop cooperatively
+}</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">The task restores the cancellation signal and exits.</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>Prefer task-based concurrency with ExecutorService over creating a new raw Thread for every request. In server applications, size pools intentionally and avoid blocking the common pool.</p></aside></div>
+</section><section class="chapter" id="topic-16" data-search="16. lambdas and functional interfaces modern java a lambda is a compact implementation of a functional interface—a type with one abstract method. lambdas make behavior passable as data.">
+<header class="chapter-head"><span class="eyebrow">Modern Java · Topic 16</span><h2>16. Lambdas and Functional Interfaces</h2><p>A lambda is a compact implementation of a functional interface—a type with one abstract method. Lambdas make behavior passable as data.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>Functional interface</h3>
+<p>A functional interface has exactly one abstract method, though it may have default/static methods. @FunctionalInterface documents intent and enables compiler checking.</p>
+<div class="example-label">Java example</div>
+<pre><code>@FunctionalInterface
+interface Greeting {
+    void say(String name);
+}
+Greeting g = name -&gt; System.out.println(&quot;Hello &quot; + name);
+g.say(&quot;Asha&quot;);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Hello Asha</pre></details>
+</article><article class="concept">
+<h3>Lambda syntax</h3>
+<p>A lambda uses parameters, an arrow and a body. Types are often inferred. A single expression can omit braces and return; a block body uses braces and needs return when returning a value.</p>
+<div class="example-label">Java example</div>
+<pre><code>Function&lt;String, Integer&gt; length = text -&gt; text.length();
+Function&lt;String, Integer&gt; longer = text -&gt; {
+    int size = text.trim().length();
+    return size;
+};</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">length.apply with Java returns 4.</pre></details>
+</article><article class="concept">
+<h3>Built-in functional interfaces</h3>
+<p>Predicate&lt;T&gt; tests a condition; Function&lt;T,R&gt; transforms; Consumer&lt;T&gt; accepts and performs an action; Supplier&lt;T&gt; produces a value. They are in java.util.function.</p>
+<div class="example-label">Java example</div>
+<pre><code>Predicate&lt;Integer&gt; even = n -&gt; n % 2 == 0;
+Function&lt;String, Integer&gt; size = String::length;
+Consumer&lt;String&gt; print = System.out::println;
+Supplier&lt;String&gt; id = () -&gt; UUID.randomUUID().toString();</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">even.test(4) is true; size.apply with Java is 4.</pre></details>
+</article><article class="concept">
+<h3>Method references and effectively final variables</h3>
+<p>A method reference reuses an existing method as behavior: Class::staticMethod, object::instanceMethod or Class::instanceMethod. A local variable captured by a lambda must be final or effectively final.</p>
+<div class="example-label">Java example</div>
+<pre><code>List&lt;String&gt; names = List.of(&quot;Asha&quot;, &quot;Ravi&quot;);
+names.forEach(System.out::println);
+int multiplier = 2;
+Function&lt;Integer, Integer&gt; doubleIt = n -&gt; n * multiplier;</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Names print one per line; multiplier can be read but not reassigned after capture.</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>Lambdas work best when they make intent clearer. If the lambda becomes a long block, extract a named method.</p></aside></div>
+</section><section class="chapter" id="topic-17" data-search="17. java stream api modern java a stream pipeline describes a sequence of data-processing operations. intermediate operations are lazy; a terminal operation triggers execution.">
+<header class="chapter-head"><span class="eyebrow">Modern Java · Topic 17</span><h2>17. Java Stream API</h2><p>A Stream pipeline describes a sequence of data-processing operations. Intermediate operations are lazy; a terminal operation triggers execution.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>Stream creation and pipeline</h3>
+<p>Create streams from collections, arrays or Stream.of. A pipeline usually has a source, zero or more intermediate operations, and one terminal operation.</p>
+<div class="example-label">Java example</div>
+<pre><code>List&lt;String&gt; names = List.of(&quot;Asha&quot;, &quot;Ravi&quot;, &quot;Anaya&quot;);
+long count = names.stream()
+    .filter(n -&gt; n.startsWith(&quot;A&quot;))
+    .count();
+System.out.println(count);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">2</pre></details>
+</article><article class="concept">
+<h3>filter, map, sorted, distinct and limit</h3>
+<p>filter keeps matching elements; map transforms elements; sorted orders them; distinct removes duplicates; limit takes at most a specified number.</p>
+<div class="example-label">Java example</div>
+<pre><code>List&lt;String&gt; result = List.of(&quot;Java&quot;, &quot;AWS&quot;, &quot;Java&quot;, &quot;Kafka&quot;).stream()
+    .distinct()
+    .filter(s -&gt; s.length() &gt;= 4)
+    .sorted()
+    .limit(2)
+    .toList();</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">[Java, Kafka]</pre></details>
+</article><article class="concept">
+<h3>reduce and collect</h3>
+<p>reduce combines elements into one value, such as a sum. collect gathers results into a container or summary. Use collectors for lists, grouping, partitioning and joining.</p>
+<div class="example-label">Java example</div>
+<pre><code>int sum = List.of(1, 2, 3, 4).stream()
+    .reduce(0, Integer::sum);
+Map&lt;Integer, List&lt;String&gt;&gt; byLength = List.of(&quot;Java&quot;, &quot;Go&quot;, &quot;AWS&quot;)
+    .stream().collect(Collectors.groupingBy(String::length));</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">sum is 10; byLength groups strings by their length.</pre></details>
+</article><article class="concept">
+<h3>flatMap and match operations</h3>
+<p>flatMap converts each element into a stream and flattens those streams. anyMatch, allMatch and noneMatch test predicates and can short-circuit.</p>
+<div class="example-label">Java example</div>
+<pre><code>List&lt;List&lt;String&gt;&gt; teams = List.of(
+    List.of(&quot;Asha&quot;, &quot;Ravi&quot;), List.of(&quot;Neha&quot;, &quot;Ishan&quot;));
+List&lt;String&gt; members = teams.stream()
+    .flatMap(List::stream)
+    .toList();</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">[Asha, Ravi, Neha, Ishan]</pre></details>
+</article><article class="concept">
+<h3>Primitive streams and parallel cautions</h3>
+<p>IntStream, LongStream and DoubleStream avoid boxing for numeric pipelines and provide sum/average/statistics. Parallel streams may help CPU-bound independent work but can hurt for small tasks, blocking I/O or shared mutable state.</p>
+<div class="example-label">Java example</div>
+<pre><code>int total = IntStream.rangeClosed(1, 5).sum();
+System.out.println(total);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">15</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>Do not reuse a stream after a terminal operation. Keep stream lambdas side-effect-light; a stream is not a replacement for every loop.</p></aside></div>
+</section><section class="chapter" id="topic-18" data-search="18. reflection and annotations advanced java reflection inspects classes and invokes members at runtime. annotations attach metadata that compilers, frameworks or runtime tools can read.">
+<header class="chapter-head"><span class="eyebrow">Advanced Java · Topic 18</span><h2>18. Reflection and Annotations</h2><p>Reflection inspects classes and invokes members at runtime. Annotations attach metadata that compilers, frameworks or runtime tools can read.</p></header>
+<div class="chapter-body"><article class="concept">
+<h3>Class metadata</h3>
+<p>Class&lt;?&gt; represents runtime type metadata. Obtain it with Type.class, object.getClass() or Class.forName(name). Methods and fields can be inspected through reflection APIs.</p>
+<div class="example-label">Java example</div>
+<pre><code>Class&lt;?&gt; type = String.class;
+System.out.println(type.getName());
+System.out.println(type.getSimpleName());
+System.out.println(type.getDeclaredMethods().length);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">java.lang.String
+String
+(number of declared methods depends on Java version)</pre></details>
+</article><article class="concept">
+<h3>Constructors and method invocation</h3>
+<p>Reflection can find a constructor and create an instance, then find and invoke a method. Reflection APIs throw checked reflective exceptions and need careful error handling.</p>
+<div class="example-label">Java example</div>
+<pre><code>Constructor&lt;StringBuilder&gt; ctor = StringBuilder.class.getConstructor();
+StringBuilder sb = ctor.newInstance();
+Method append = StringBuilder.class.getMethod(&quot;append&quot;, String.class);
+append.invoke(sb, &quot;Hello&quot;);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">sb contains Hello</pre></details>
+</article><article class="concept">
+<h3>Fields and access</h3>
+<p>getFields returns public inherited fields; getDeclaredFields returns fields declared directly by the class, including non-public ones. Access to private members may be restricted by Java module boundaries and should not be casually bypassed.</p>
+<div class="example-label">Java example</div>
+<pre><code>Field field = MyConfig.class.getDeclaredField(&quot;timeout&quot;);
+// Inspect metadata; prefer normal accessors in application code.
+System.out.println(field.getType().getSimpleName());</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">The field&#x27;s declared type name is printed.</pre></details>
+</article><article class="concept">
+<h3>Annotations and framework usage</h3>
+<p>Annotations provide metadata. RetentionPolicy.RUNTIME makes an annotation available through reflection. Frameworks use annotations for dependency injection, routing, validation, mapping and test discovery.</p>
+<div class="example-label">Java example</div>
+<pre><code>@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.TYPE)
+@interface TrainingTopic { String value(); }
+
+@TrainingTopic(&quot;Java Backend&quot;)
+class BackendCourse {}
+
+boolean marked = BackendCourse.class.isAnnotationPresent(TrainingTopic.class);</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">marked is true</pre></details>
+</article><article class="concept">
+<h3>Good uses and trade-offs</h3>
+<p>Reflection is useful for frameworks, serializers, testing tools and plugin systems. It weakens compile-time checks, can be slower, complicates refactoring and may encounter access restrictions. Prefer ordinary polymorphism when possible.</p>
+<div class="example-label">Java example</div>
+<pre><code>// Prefer a stable interface when the type is known:
+interface Plugin { void start(); }
+// Reflection can be reserved for discovering plugin classes dynamically.</code></pre>
+<details><summary>Expected result / explanation</summary><pre class="output">Use reflection for discovery/configuration, not as the default way to call known code.</pre></details>
+</article><aside class="trainer-tip"><strong>Trainer tip 💡</strong><p>When explaining Spring, connect annotations and reflection to framework behavior—but clarify that Spring also uses proxies, bytecode and other mechanisms beyond reflection.</p></aside></div>
+</section>
+<section class="bridge" id="backend-bridge"><h2>Bridge to Java Backend / Spring Boot 🚀</h2><p class="bridge-intro">After Core Java, teach these four practical topics so students can build and understand a real backend application.</p><div class="bridge-grid"><article class="bridge-card"><h3>Maven and project structure</h3><p>Maven manages dependencies and build lifecycle through pom.xml. The standard layout is src/main/java for application code and src/test/java for tests.</p><pre><code>&lt;!-- pom.xml fragment --&gt;
+&lt;properties&gt;
+  &lt;maven.compiler.release&gt;17&lt;/maven.compiler.release&gt;
+&lt;/properties&gt;
+&lt;!-- Run: mvn clean test --&gt;</code></pre><details><summary>What to explain</summary><p>Maven resolves dependencies, compiles sources and runs tests.</p></details></article><article class="bridge-card"><h3>HTTP, JSON and REST basics</h3><p>HTTP is a request/response protocol. REST-style APIs expose resources through URLs and use methods such as GET, POST, PUT, PATCH and DELETE. JSON is a common representation for request and response bodies.</p><pre><code>GET /api/students/42
+Accept: application/json
+
+200 OK
+{&quot;id&quot;:42,&quot;name&quot;:&quot;Asha&quot;}</code></pre><details><summary>What to explain</summary><p>A client requests a student resource and receives JSON.</p></details></article><article class="bridge-card"><h3>JDBC and SQL</h3><p>JDBC connects Java code to a relational database. Use prepared statements to parameterize values, and transactions to group operations atomically.</p><pre><code>String sql = &quot;SELECT name FROM student WHERE id = ?&quot;;
+try (PreparedStatement ps = connection.prepareStatement(sql)) {
+    ps.setLong(1, studentId);
+    try (ResultSet rs = ps.executeQuery()) {
+        if (rs.next()) System.out.println(rs.getString(&quot;name&quot;));
+    }
+}</code></pre><details><summary>What to explain</summary><p>The parameter is safely bound; resources close automatically.</p></details></article><article class="bridge-card"><h3>Spring Boot REST controller</h3><p>Spring Boot auto-configures an application based on dependencies. A REST controller maps HTTP requests to Java methods and serializes returned objects, commonly as JSON.</p><pre><code>@RestController
+@RequestMapping(&quot;/api/hello&quot;)
+class HelloController {
+    @GetMapping
+    Map&lt;String, String&gt; hello() {
+        return Map.of(&quot;message&quot;, &quot;Hello Backend&quot;);
+    }
+}</code></pre><details><summary>What to explain</summary><p>GET /api/hello returns {&quot;message&quot;:&quot;Hello Backend&quot;}.</p></details></article></div><div class="callout"><h3>Suggested demo-class mini project</h3><p>Build a tiny Student REST API: create a Student class, validate its data, store students in a List or Map, expose a GET endpoint, return JSON, and explain how a real project would replace in-memory storage with a database. This connects several Core Java concepts to a concrete backend result.</p></div></section>
+</main></div><footer class="footer">SkyNetix Systems · Java 17 Teaching Guide · Use examples as teaching snippets; add imports and a class wrapper when running standalone.</footer>
+<script>
+const search=document.getElementById('search');const chapters=[...document.querySelectorAll('.chapter')];
+search.addEventListener('input',()=>{const q=search.value.toLowerCase().trim();chapters.forEach(c=>{c.classList.toggle('hidden',q&&!((c.innerText+' '+c.dataset.search).toLowerCase().includes(q)));});document.getElementById('backend-bridge').classList.toggle('hidden',q&&!document.getElementById('backend-bridge').innerText.toLowerCase().includes(q));});
+document.getElementById('clearSearch').addEventListener('click',()=>{search.value='';search.dispatchEvent(new Event('input'));});
+let expanded=false;document.getElementById('expandAll').addEventListener('click',()=>{expanded=!expanded;document.querySelectorAll('details').forEach(d=>d.open=expanded);document.getElementById('expandAll').textContent=expanded?'Collapse outputs':'Expand outputs';});
+</script></body></html>
