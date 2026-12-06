@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyNetix | Student Guide — Create a GitHub Repository</title>
+<style>
+:root{--navy:#101c36;--blue:#2563eb;--cyan:#0891b2;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fb;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(125deg,#101c36,#174b7a,#087e9b);color:white;padding:42px 20px}
+.wrap{max-width:980px;margin:auto;padding:0 18px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700;color:#a5e9f5}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:10px 0}header p{max-width:760px;color:#dbeafe;font-size:17px}
+main{padding:28px 0 55px}.callout{padding:15px 17px;border-radius:10px;margin:18px 0;background:#ecfeff;border:1px solid #a5f3fc}
+.warning{background:#fff1f2;border-color:#fecdd3}.step{background:#fff;border:1px solid var(--line);border-radius:13px;margin:15px 0;overflow:hidden}
+.stephead{padding:13px 17px;background:#eaf2ff;display:flex;align-items:center;gap:12px}.n{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:var(--blue);color:#fff;font-weight:bold;flex:none}
+h2{font-size:22px;margin:28px 0 10px}h3{font-size:18px;margin:0}.body{padding:15px 18px}.body p{margin:5px 0 10px}.muted{color:var(--muted)}
+code{font-family:Consolas,monospace;background:#eef2f7;padding:2px 5px;border-radius:4px}
+pre{background:#101827;color:#e5edf8;padding:15px;border-radius:9px;overflow-x:auto;line-height:1.55;font-size:13px;white-space:pre}
+pre code{background:transparent;color:inherit;padding:0}
+ul,ol{padding-left:23px}li{margin:4px 0}
+.tag{display:inline-block;font-size:11px;font-weight:bold;padding:2px 8px;border-radius:20px;background:#e0edff;color:#1d4ed8}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{background:#eaf2ff}
+.actions{margin:15px 0}button{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:10px 14px;font-weight:bold;cursor:pointer}
+footer{background:var(--navy);color:#cbd5e1;text-align:center;padding:23px;font-size:13px}
+a{color:#1d4ed8} @media print{body{background:white}.step{break-inside:avoid}.actions{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">SkyNetix Systems · Student GitHub Guide</div>
+<h1>Create Your Own GitHub Repository</h1>
+<p>Follow these steps to create a personal GitHub repository, connect your local full-stack project and push your code safely.</p>
+<p><span class="tag">Beginner friendly</span> &nbsp; React + Java Spring Boot course</p>
+</div></header>
+<main class="wrap">
+<div class="callout"><strong>What you will achieve:</strong> You will have your own GitHub repository containing your course project, with a clear commit history that your instructor can review.</div>
+
+<section class="step"><div class="stephead"><div class="n">1</div><h3>Create your GitHub account</h3></div><div class="body">
+<ol><li>Open <a href="https://github.com/" target="_blank" rel="noopener">https://github.com/</a>.</li><li>Click <strong>Sign up</strong>.</li><li>Register using your personal email address, create a strong password and choose a professional username.</li><li>Verify your email address and sign in.</li><li>Enable two-factor authentication if possible.</li></ol>
+<p class="muted">Use an email address you can access. Keep your password and recovery codes private.</p>
+</div></section>
+
+<section class="step"><div class="stephead"><div class="n">2</div><h3>Create a new repository on GitHub</h3></div><div class="body">
+<ol><li>After signing in, click the <strong>+</strong> icon at the top-right of GitHub.</li><li>Select <strong>New repository</strong>.</li><li>Enter a repository name, for example <code>full-stack-library-app</code>.</li><li>Add a short description, for example <code>Full Stack React and Java Spring Boot course project</code>.</li><li>Choose <strong>Public</strong> if you want to showcase your work, or <strong>Private</strong> if your instructor asks you to keep it private.</li><li>Tick <strong>Add a README file</strong>.</li><li>For a beginner project, you may select <strong>.gitignore: None</strong> here and add the correct one from your local project later. Do not select a random template.</li><li>Click <strong>Create repository</strong>.</li></ol>
+<p><strong>Repository name suggestion:</strong> <code>skynetix-fullstack-library-yourname</code> (replace <code>yourname</code> with your own name or GitHub username).</p>
+</div></section>
+
+<section class="step"><div class="stephead"><div class="n">3</div><h3>Install Git on your computer</h3></div><div class="body">
+<ol><li>Download Git from <a href="https://git-scm.com/downloads" target="_blank" rel="noopener">git-scm.com/downloads</a>.</li><li>Install it using the recommended defaults.</li><li>Open PowerShell, Command Prompt or the VS Code terminal.</li><li>Check the installation:</li></ol>
+<pre><code>git --version</code></pre>
+<p>If a version number appears, Git is installed.</p>
+</div></section>
+
+<section class="step"><div class="stephead"><div class="n">4</div><h3>Configure your Git identity</h3></div><div class="body">
+<p>Run these commands once on your computer. Use the same name and email you want associated with your commits. The email should be one verified on GitHub, or use your GitHub-provided private noreply email.</p>
+<pre><code>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+
+git config --global --list</code></pre>
+<p class="muted">These commands configure the author details shown in your commit history. They do not sign you in to GitHub.</p>
+</div></section>
+
+<section class="step"><div class="stephead"><div class="n">5</div><h3>Open your local project folder</h3></div><div class="body">
+<p>Keep your course project in a simple folder, for example:</p>
+<pre><code>D:\Projects\full-stack-library-app
+    frontend\
+    backend\
+    README.md</code></pre>
+<p>Open this folder in Visual Studio Code: <strong>File → Open Folder</strong>. Then open <strong>Terminal → New Terminal</strong>.</p>
+<p>Make sure the terminal is at the project root — the folder that contains both <code>frontend</code> and <code>backend</code>.</p>
+</div></section>
+
+<section class="step"><div class="stephead"><div class="n">6</div><h3>Prepare a .gitignore file before uploading</h3></div><div class="body">
+<p>Create a file named <code>.gitignore</code> in the project root. This example excludes common generated files and secrets for a React + Java project:</p>
+<pre><code># Node / React
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+npm-debug.log*
+
+# Java / Spring Boot / Gradle / Maven
+**/target/
+**/build/
+.gradle/
+*.class
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+*.pem
+*.key
+
+# Operating system
+.DS_Store
+Thumbs.db</code></pre>
+<div class="callout warning"><strong>Never upload secrets:</strong> API keys, passwords, database credentials, access tokens, private keys, certificates or real production configuration. Add safe placeholders to <code>.env.example</code> instead. A .gitignore file does not remove a secret that was already committed.</div>
+<p>Check ignored files before staging:</p><pre><code>git status --short</code></pre>
+</div></section>
+
+<section class="step"><div class="stephead"><div class="n">7</div><h3>Connect your local folder to the GitHub repository</h3></div><div class="body">
+<p>On your GitHub repository page, click the green <strong>Code</strong> button and copy the HTTPS URL. It looks like this example (use your own URL):</p>
+<pre><code>https://github.com/YOUR-USERNAME/full-stack-library-app.git</code></pre>
+<p>In the VS Code terminal, run the following commands from your project root:</p>
+<pre><code>git init
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/full-stack-library-app.git
+git remote -v</code></pre>
+<p>Replace the example URL with the URL copied from your own repository. If Git says <code>remote origin already exists</code>, run <code>git remote set-url origin YOUR-REPOSITORY-URL</code> instead of adding it again.</p>
+</div></section>
+
+<section class="step"><div class="stephead"><div class="n">8</div><h3>Commit and push your project</h3></div><div class="body">
+<p>Review the files before uploading:</p>
+<pre><code>git status</code></pre>
+<p>Stage and commit your project:</p>
+<pre><code>git add .
+git status
+git commit -m "Initial course project setup"
+git push -u origin main</code></pre>
+<p>GitHub may ask you to authenticate through a browser or credential manager. Follow the sign-in prompt. Do not paste your GitHub password or a token into a public file or chat.</p>
+<p>Refresh your GitHub repository page. Your project files should now be visible.</p>
+</div></section>
+
+<section class="step"><div class="stephead"><div class="n">9</div><h3>Use Git regularly during the course</h3></div><div class="body">
+<p>After completing a meaningful feature or lesson, save your work with a descriptive commit:</p>
+<pre><code>git status
+git add .
+git commit -m "Add book search component"
+git push</code></pre>
+<p>Use meaningful commit messages such as:</p>
+<ul><li><code>Configure Spring Boot backend</code></li><li><code>Add books REST API</code></li><li><code>Connect React app to books API</code></li><li><code>Add login and authentication flow</code></li><li><code>Implement admin book management</code></li></ul>
+</div></section>
+
+<section class="step"><div class="stephead"><div class="n">10</div><h3>Write a useful README.md</h3></div><div class="body">
+<p>Your README is the front page of your repository. Include:</p>
+<ul><li>Project name and short description</li><li>Features implemented</li><li>Technologies used</li><li>Prerequisites and installation steps</li><li>How to run the React frontend</li><li>How to run the Spring Boot backend</li><li>Database setup instructions using placeholder credentials</li><li>Screenshots, if available</li><li>Your name and course project details</li></ul>
+<p>Do not put passwords, API keys or personal data in the README.</p>
+</div></section>
+
+<h2>Common problems and quick fixes</h2>
+<table><tr><th>Problem</th><th>What to do</th></tr>
+<tr><td><code>remote origin already exists</code></td><td>Run <code>git remote set-url origin YOUR-URL</code>.</td></tr>
+<tr><td><code>src refspec main does not match any</code></td><td>Make an initial commit first, then push the <code>main</code> branch.</td></tr>
+<tr><td><code>rejected — fetch first</code></td><td>The GitHub repository may already contain a README or other commit. Run <code>git pull --rebase origin main</code>, resolve any conflicts, then push again. Ask your instructor if you are unsure.</td></tr>
+<tr><td>GitHub blocks a push due to a secret</td><td>Do not bypass the protection. Remove the secret from the commit/history, rotate or revoke the exposed credential, then retry. Deleting it from the latest file alone may not be enough.</td></tr>
+<tr><td>Large files are rejected</td><td>Do not upload build folders, dependencies, videos or large generated files. Check <code>.gitignore</code> and repository size.</td></tr></table>
+
+<div class="callout"><strong>Instructor submission checklist</strong><ul><li>Repository URL is shared with the instructor.</li><li>Repository contains both frontend and backend folders (unless instructed otherwise).</li><li>README explains how to run the application.</li><li>Commits show progress throughout the course.</li><li>No passwords, tokens, API keys or private files are committed.</li></ul></div>
+
+<h2>Useful official links</h2>
+<ul><li><a href="https://github.com/" target="_blank" rel="noopener">GitHub — Create an account</a></li><li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository" target="_blank" rel="noopener">GitHub Docs — Create a repository</a></li><li><a href="https://git-scm.com/downloads" target="_blank" rel="noopener">Download Git</a></li><li><a href="https://docs.github.com/en/get-started/git-basics/set-up-git" target="_blank" rel="noopener">GitHub Docs — Set up Git</a></li><li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github" target="_blank" rel="noopener">GitHub Docs — Authentication</a></li></ul>
+<p class="muted">SkyNetix Systems · Student handout · Follow your instructor's repository visibility and submission instructions.</p>
+</main><footer>SkyNetix Systems · Learn, build, commit, push 🚀</footer>
+</body></html>

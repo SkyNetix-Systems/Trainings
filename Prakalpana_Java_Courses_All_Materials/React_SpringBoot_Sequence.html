@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyNetix | React + Java Spring Boot Learning Sequence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#172033;font:15px/1.6 Arial, sans-serif}
+header{background:linear-gradient(120deg,#101c36,#174b7a,#087e9b);color:white;padding:42px 22px}
+.wrap{max-width:980px;margin:auto;padding:0 18px}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:8px 0}
+header p{max-width:760px;color:#dbeafe;font-size:17px}.eyebrow{letter-spacing:2px;text-transform:uppercase;color:#a5e9f5;font-weight:bold;font-size:12px}
+main{padding:28px 0 55px}.notice{background:#fff8e8;border:1px solid #f3d39b;border-left:5px solid #d97706;padding:15px;border-radius:9px;margin-bottom:20px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0}
+.stat,.phase{background:white;border:1px solid #e2e8f0;border-radius:12px}.stat{padding:14px}.stat b{display:block;color:#2563eb;font-size:20px}.stat small{color:#64748b}
+h2{margin:30px 0 12px}.phase{margin:14px 0;overflow:hidden}.head{background:#eaf2ff;padding:13px 17px;display:flex;gap:12px;align-items:center}
+.n{background:#2563eb;color:white;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-weight:bold;flex:none}
+h3{margin:0;font-size:18px}.head small{display:block;color:#64748b;font-weight:normal}
+.content{padding:8px 18px}.item{padding:11px 0;border-bottom:1px solid #edf0f5}.item:last-child{border:0}
+h4{margin:0 0 3px;font-size:16px}.item p{margin:0;color:#526078}
+.tag{font-size:11px;padding:2px 7px;border-radius:15px;background:#eaf2ff;color:#1d4ed8;font-weight:bold}
+.optional{background:#fff3dc;color:#9a5b00}.advanced{background:#f1eafe;color:#6d28d9}.project{background:#e5f7ed;color:#166534}
+.callout{background:#ecfeff;border:1px solid #a5f3fc;padding:15px;border-radius:10px;margin:22px 0}
+table{width:100%;border-collapse:collapse;background:white;border-radius:10px;overflow:hidden}th,td{text-align:left;padding:11px;border-bottom:1px solid #e2e8f0}th{background:#eaf2ff}
+button{border:0;border-radius:8px;padding:9px 13px;background:#2563eb;color:white;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
+button.gray{background:#e2e8f0;color:#1e293b}footer{background:#101c36;color:#cbd5e1;text-align:center;padding:22px;font-size:13px}
+@media print{body{background:white}.phase{break-inside:avoid}.actions{display:none}}
+</style></head><body>
+<header><div class="wrap"><div class="eyebrow">SkyNetix Systems · Student Learning Roadmap</div>
+<h1>Full Stack Development<br>React + Java Spring Boot</h1>
+<p>A recommended sequence that takes students from frontend foundations to a complete full-stack application, then introduces security and production topics.</p></div></header>
+<main class="wrap">
+<div class="notice"><b>Syllabus note:</b> The publicly accessible course listing currently shows 28 sections (about 41 hours), whereas you mentioned 26 sections in your Udemy account. This roadmap is based on the public syllabus topics, rearranged for teaching. The exact section numbers in your private account may differ. Match by topic title; this is not a verified copy of your account's 26-section view.</div>
+<div class="summary"><div class="stat"><b>6 phases</b><small>Foundations to production topics</small></div><div class="stat"><b>Project-first</b><small>Build the Library app step by step</small></div><div class="stat"><b>Optional marked</b><small>Keep core learning focused</small></div></div>
+<div class="actions"><button onclick="window.print()">Print / Save as PDF</button><button class="gray" onclick="document.querySelectorAll('.content').forEach(x=>x.hidden=false)">Expand all</button><button class="gray" onclick="document.querySelectorAll('.content').forEach(x=>x.hidden=true)">Collapse all</button></div>
+<h2>Recommended teaching sequence</h2>
+
+<section class="phase"><div class="head"><div class="n">1</div><div><h3>Orientation and development setup</h3><small>Explain the destination before teaching the tools</small></div></div><div class="content">
+<div class="item"><h4>1. Introduction <span class="tag">Essential</span></h4><p>Course goals, how to use the course, source code and PDFs. Introduce the Library application students will build.</p></div>
+<div class="item"><h4>2. React Overview <span class="tag">Essential</span></h4><p>React, single-page applications, components and communication with a backend through REST APIs.</p></div>
+<div class="item"><h4>3. Set Up Development Tools <span class="tag">Essential</span></h4><p>Install and verify Node.js, npm, Visual Studio Code and TypeScript compiler. Practise terminal commands.</p></div>
+</div></section>
+
+<section class="phase"><div class="head"><div class="n">2</div><div><h3>Frontend foundations — React and TypeScript</h3><small>Teach UI skills before starting the full application</small></div></div><div class="content">
+<div class="item"><h4>4. React Crash Course — Fundamentals and Project <span class="tag">Essential</span></h4><p>Project structure, JSX, components, reusable components, props, lists and keys, events, state, forms and conditional rendering. Complete the small practice project.</p></div>
+<div class="item"><h4>5. TypeScript Crash Course — Fundamentals <span class="tag">Essential</span></h4><p>Variables and types, arrays, loops, functions and compilation. Focus on features used in React.</p></div>
+<div class="item"><h4>6. TypeScript Crash Course — Creating Classes <span class="tag">Essential</span></h4><p>Classes, constructors, properties, methods and object-oriented TypeScript.</p></div>
+<div class="item"><h4>7. TypeScript Crash Course — Inheritance and Interfaces <span class="tag">Essential</span></h4><p>Inheritance, interfaces and contracts for application data.</p></div>
+<div class="item"><h4>8. React and TypeScript Integration <span class="tag">Essential</span></h4><p>Use TypeScript in React components; type props and component data.</p></div>
+<div class="item"><h4>9. Bootstrap CSS Overview <span class="tag optional">Optional</span></h4><p>Containers, buttons, cards, alerts, navigation, grid and forms. Teach only the components needed by the project; students with strong CSS skills can skim it.</p></div>
+</div></section>
+
+<section class="phase"><div class="head"><div class="n">3</div><div><h3>Full-stack architecture and first integration</h3><small>Build one vertical slice: page → API → backend → data</small></div></div><div class="content">
+<div class="item"><h4>10. Full Stack Application Overview — Do Not Skip <span class="tag">Essential</span></h4><p>Browser → React → REST API → Spring Boot → database. Explain the Library application and each layer's responsibility.</p></div>
+<div class="item"><h4>11. Library Project — React Front End: Home Page <span class="tag project">Project</span></h4><p>Start the frontend, establish layout and build home page components.</p></div>
+<div class="item"><h4>12. Library Project — Spring Boot Backend <span class="tag project">Project</span></h4><p>Build the backend foundation, understand the Spring Boot project and expose backend endpoints.</p></div>
+<div class="item"><h4>13. Library Project — React Front End: Consume Carousel Book API <span class="tag project">Project</span></h4><p>Connect React to backend APIs, retrieve data and render the book carousel.</p></div>
+<div class="item"><h4>14. Library Project — Search Books Component with Pagination <span class="tag project">Project</span></h4><p>Build search, display results and implement pagination.</p></div>
+<div class="item"><h4>15. Library Project — React Routing <span class="tag project">Project</span></h4><p>Introduce client-side routing and navigation between pages.</p></div>
+</div></section>
+
+<section class="phase"><div class="head"><div class="n">4</div><div><h3>Library workflows, authentication and security</h3><small>Extend the application feature by feature</small></div></div><div class="content">
+<div class="item"><h4>16. Library Project — React: Book Checkout <span class="tag project">Project</span></h4><p>Implement the checkout experience and connect the UI to backend operations.</p></div>
+<div class="item"><h4>17. Library Project — Reviews on Book Checkout Page <span class="tag project">Project</span></h4><p>Add the review experience to the checkout workflow.</p></div>
+<div class="item"><h4>18. Library Project — Authentication <span class="tag">Essential</span></h4><p>Introduce login, logout and the frontend's signed-in user state.</p></div>
+<div class="item"><h4>19. Library Project — Home Page Refactor with Authentication <span class="tag project">Project</span></h4><p>Adapt the home page and navigation based on authentication state.</p></div>
+<div class="item"><h4>20. Library Project — Checkout Book Endpoints <span class="tag project">Project</span></h4><p>Implement or extend backend checkout endpoints.</p></div>
+<div class="item"><h4>21. Library Project — Spring Boot Security <span class="tag">Essential</span></h4><p>Secure backend endpoints; understand authentication, authorization and protected operations.</p></div>
+<div class="item"><h4>22. Library Project — React Checkout <span class="tag project">Project</span></h4><p>Complete the frontend checkout flow against the secured backend.</p></div>
+<div class="item"><h4>23. Library Project — Spring Boot Reviews <span class="tag project">Project</span></h4><p>Implement backend review functionality.</p></div>
+<div class="item"><h4>24. Library Project — React Reviews <span class="tag project">Project</span></h4><p>Connect review UI to backend review APIs.</p></div>
+<div class="item"><h4>25. Library Project — Review List Page <span class="tag project">Project</span></h4><p>Display reviews on a dedicated page.</p></div>
+<div class="item"><h4>26. Library Project — Shelf Page <span class="tag project">Project</span></h4><p>Build the shelf view for user library activity.</p></div>
+<div class="item"><h4>27. Library Project — History Page <span class="tag project">Project</span></h4><p>Build the history view and connect it to backend data.</p></div>
+</div></section>
+
+<section class="phase"><div class="head"><div class="n">5</div><div><h3>Services and administration</h3><small>Move from user workflows to management features</small></div></div><div class="content">
+<div class="item"><h4>28. Library Project — Library Services <span class="tag project">Project</span></h4><p>Organise and implement library-related service functionality.</p></div>
+<div class="item"><h4>29. Library Project — Admin Services <span class="tag project">Project</span></h4><p>Introduce administrative operations and supporting services.</p></div>
+<div class="item"><h4>30. Library Project — Admin: Add New Book <span class="tag project">Project</span></h4><p>Build the admin workflow for adding books.</p></div>
+<div class="item"><h4>31. Library Project — Admin: Change Quantity and Delete Books <span class="tag project">Project</span></h4><p>Complete inventory administration with update and delete operations.</p></div>
+</div></section>
+
+<section class="phase"><div class="head"><div class="n">6</div><div><h3>Production readiness, payments and wrap-up</h3><small>Teach after the core application works end to end</small></div></div><div class="content">
+<div class="item"><h4>32. Library Project — HTTPS React <span class="tag advanced">Advanced</span></h4><p>Configure the React application to work over HTTPS.</p></div>
+<div class="item"><h4>33. Library Project — Spring Boot HTTPS <span class="tag advanced">Advanced</span></h4><p>Configure HTTPS for the backend and understand certificates and secure transport.</p></div>
+<div class="item"><h4>34. Library Project — HTTPS Configure API Endpoints <span class="tag advanced">Advanced</span></h4><p>Update API endpoint configuration so frontend and backend communicate securely.</p></div>
+<div class="item"><h4>35. Stripe Payment Processing <span class="tag advanced">Advanced</span></h4><p>Introduce payment integration and the frontend/backend/provider flow. Never commit API keys or webhook secrets to Git.</p></div>
+<div class="item"><h4>36. Summary <span class="tag">Revision</span></h4><p>Review React, TypeScript, Spring Boot, APIs, security and the completed Library application.</p></div>
+<div class="item"><h4>37. Bonus <span class="tag optional">Optional</span></h4><p>Use bonus material for enrichment or self-study after core outcomes are complete.</p></div>
+</div></section>
+
+<div class="callout"><b>Instructor recommendation:</b> Teach frontend foundations first, explain the full-stack architecture, then build a vertical slice (React page → REST API → Spring Boot → database). Once students understand that cycle, add checkout, reviews, authentication, admin features and finally HTTPS/payments.</div>
+<h2>Suggested classroom checkpoints</h2>
+<table><tr><th>Stage</th><th>Student checkpoint</th></tr>
+<tr><td>Phases 1–2</td><td>Build a small React + TypeScript application independently.</td></tr>
+<tr><td>Phase 3</td><td>Display backend data in a React page using an API call.</td></tr>
+<tr><td>Phase 4</td><td>Complete a user workflow end to end and explain authentication vs authorization.</td></tr>
+<tr><td>Phase 5</td><td>Demonstrate admin book-management workflows.</td></tr>
+<tr><td>Phase 6</td><td>Demonstrate the finished application and explain HTTPS/payment flow.</td></tr></table>
+<h2>Student completion checklist</h2>
+<ul><li>Create React components and pass data using props.</li><li>Manage state, events, forms and routing.</li><li>Use TypeScript types, classes and interfaces in React.</li><li>Explain the React → REST → Spring Boot request flow.</li><li>Consume backend APIs and display results in React.</li><li>Explain authentication vs authorization and protected endpoints.</li><li>Demonstrate the Library application's user and admin workflows.</li><li>Explain HTTPS and the payment integration flow.</li></ul>
+<p style="color:#64748b;font-size:13px">Source basis: publicly accessible syllabus for “Full Stack: React and Java Spring Boot — The Developer Guide” by Chad Darby and Eric Roby. This is an instructor-created sequencing guide, not an official Udemy syllabus or a verified copy of the private 26-section view.</p>
+</main><footer>SkyNetix Systems · Learn by building · Student Course Roadmap</footer></body></html>
