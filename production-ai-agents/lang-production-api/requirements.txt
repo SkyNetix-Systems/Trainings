@@ -1,0 +1,55 @@
+# SkyNetix Systems - Production AI Agents with LangChain + LangGraph
+# Recommended Python: 3.12+
+#
+# This is a consolidated classroom environment for the course topics:
+# LangChain/LCEL, LangGraph, RAG, Chroma, FastAPI, tracing, and production APIs.
+# For an individual supplied project, prefer its own pyproject.toml + uv.lock
+# when available; those files are the authoritative, project-specific dependency set.
+
+# LangChain, models, agents, and orchestration
+langchain
+langchain-core
+langchain-community
+langchain-openai
+langchain-text-splitters
+langgraph
+langsmith
+openai
+
+# Vector database and document processing (RAG)
+chromadb
+langchain-chroma
+pypdf
+beautifulsoup4
+tiktoken
+
+# API service and configuration
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+python-multipart
+httpx
+requests
+aiofiles
+
+# Reliability, security, caching, and observability
+tenacity
+slowapi
+redis
+cachetools
+prometheus-client
+structlog
+python-jose[cryptography]
+passlib[bcrypt]
+email-validator
+
+# Database support used by service examples
+sqlalchemy
+
+# Testing and code quality
+pytest
+pytest-asyncio
+httpx
+ruff

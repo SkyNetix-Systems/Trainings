@@ -1,19 +1,117 @@
-# Environment variables — NEVER commit these
+# ==============================
+# Environment variables and secrets
+# ==============================
 .env
+.env.*
+!.env.example
+!.env.sample
 
+# API keys and credentials
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+service-account*.json
+
+# ==============================
 # Python
+# ==============================
 __pycache__/
-*.pyc
-*.pyo
-.venv/
-venv/
+*.py[cod]
+*$py.class
+*.so
+.Python
 
-# IDE
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+.conda/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ==============================
+# Jupyter
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# Testing and coverage
+# ==============================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# ==============================
+# Type checking and linting
+# ==============================
+.mypy_cache/
+.pyright/
+.ruff_cache/
+
+# ==============================
+# IDE and editor
+# ==============================
 .vscode/
 .idea/
+*.sublime-workspace
 
-# OS
+# ==============================
+# Operating system
+# ==============================
 .DS_Store
 Thumbs.db
-.claude 
+Desktop.ini
+
+# ==============================
+# Logs and temporary files
+# ==============================
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+
+# ==============================
+# Database files
+# ==============================
+*.db
+*.sqlite
+*.sqlite3
+
+# ==============================
+# AI / ML generated files
+# ==============================
+.chroma/
 chroma_db/
+vector_store/
+vectorstore/
+embeddings_cache/
+.cache/
+.cache_huggingface/
+
+# ==============================
+# Model files
+# ==============================
+*.safetensors
+*.gguf
+*.onnx
+*.pt
+*.pth
+*.h5
+
+# ==============================
+# Redis / runtime files
+# ==============================
+dump.rdb
+appendonly.aof
