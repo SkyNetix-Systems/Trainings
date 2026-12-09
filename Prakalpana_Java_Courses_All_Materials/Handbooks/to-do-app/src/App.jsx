@@ -1,12 +1,18 @@
 import "./App.css";
+import TypeScriptTutorial from "./resources/ts-tutorial";
 
 function App() {
   return (
-    <div className="full-table">
-      <div>
+    <>
+      {/* TypeScript Tutorial Component */}
+      {/* <TypeScriptTutorial /> */}
+
+      {/* Todo Table */}
+      <div className="full-table">
         <div>
-          <h3>Your Todo's</h3>
+          <h3>Your Todos</h3>
         </div>
+
         <div>
           <table>
             <thead>
@@ -16,17 +22,20 @@ function App() {
                 <th>Assigned To</th>
               </tr>
             </thead>
+
             <tbody>
               <tr>
                 <td>1.</td>
-                <td>JavaScript Tutorial</td>
+                <td>Learn JavaScript</td>
                 <td>Akhilesh</td>
               </tr>
+
               <tr>
                 <td>2.</td>
                 <td>Feed Dog</td>
                 <td>Ishan</td>
               </tr>
+
               <tr>
                 <td>3.</td>
                 <td>Get Haircut</td>
@@ -36,7 +45,7 @@ function App() {
           </table>
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
