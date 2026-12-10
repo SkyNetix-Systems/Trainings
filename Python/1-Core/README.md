@@ -1,13 +1,29 @@
-# ZTM Complete Python Developer Course
+# Complete-Python-Developer-Manual
 
-Complete Python developer course by ZTM. This are my lectures notes and projects from this course.
+Resources and notes for the Zero to Mastery [Complete Python Developer course](https://zerotomastery.io/courses/learn-python/)
 
-This course is taught by Andrei Neagoie.
-
-These lecture notes were written by someone who was learning along the course, so don't trust them too much.
-This is just my strategy to remember things and collect what I thought was going to be useful for me.
-
-The titles of the .py files and folders might not be Python friendly.
-
-The first chapter of the course would be 01_PythonBasics1. Unfortunately I lost that folder. 
-If you are here, you probably don't need that chapter anyways.
+- Introduction
+- [Python Introduction](https://github.com/zero-to-mastery/Complete-Python-Developer-Manuel/blob/main/python_basics.ipynb)
+- Python Basics
+- Python Basics 2
+- Developer Environment
+- Advanced Python: Object-Oriented Programming
+- [Advanced Python: Functional Programming](https://github.com/zero-to-mastery/Complete-Python-Developer-Manual/blob/main/Functional%20Programming.ipynb)
+- Advanced Python: Decorators
+- Advanced Python: Error Handling
+- Advanced Python: Generators
+- Modules in Python
+- Debugging in Python
+- File I/O
+- Regular Expressions
+- Testing in Python
+- Career of a Python Developer
+- Scripting with Python
+- Python Network Programming
+- Scraping Data with Python
+- Web Development with Python
+- Automation/Testing
+- Machine Learning + Data Science
+- Where to Go from Here
+- Bonus: Extra Bits
+- Bonus: HTML Forms
