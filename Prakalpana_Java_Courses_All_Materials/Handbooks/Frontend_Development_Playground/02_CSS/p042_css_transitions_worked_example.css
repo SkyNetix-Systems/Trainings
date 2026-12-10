@@ -1,0 +1,2 @@
+button { transition: background-color .2s ease; }
+button:hover { background: #38205f; }

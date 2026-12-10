@@ -1,0 +1,2 @@
+* { box-sizing: border-box; }
+.card { width: 300px; padding: 20px; border: 2px solid; margin: 16px; }

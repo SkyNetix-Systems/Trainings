@@ -1,0 +1,6 @@
+function toggle(id) {
+ setTasks(old => old.map(t => t.id === id ? {...t, done: !t.done} : t));
+}
+function remove(id) {
+ setTasks(old => old.filter(t => t.id !== id));
+}

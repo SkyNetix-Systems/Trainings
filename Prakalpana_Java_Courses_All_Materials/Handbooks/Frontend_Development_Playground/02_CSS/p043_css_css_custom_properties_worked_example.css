@@ -1,0 +1,3 @@
+:root { --brand: #38205f; --space: 16px; }
+.card { padding: var(--space); }
+h1 { color: var(--brand); }

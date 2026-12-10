@@ -1,0 +1,4 @@
+<section class="cards">
+<article class="card"><h2>HTML</h2><p>Structure pages</p></article>
+<article class="card"><h2>CSS</h2><p>Style pages</p></article>
+</section>

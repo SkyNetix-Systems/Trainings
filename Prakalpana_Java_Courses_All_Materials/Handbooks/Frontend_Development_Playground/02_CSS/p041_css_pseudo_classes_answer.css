@@ -1,0 +1,2 @@
+button:hover { opacity: .85; }
+input:focus { outline: 2px solid purple; }

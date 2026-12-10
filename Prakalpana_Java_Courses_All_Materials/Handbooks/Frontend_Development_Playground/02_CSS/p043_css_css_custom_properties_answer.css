@@ -1,0 +1,2 @@
+:root { --brand: purple; }
+h1 { color: var(--brand); }

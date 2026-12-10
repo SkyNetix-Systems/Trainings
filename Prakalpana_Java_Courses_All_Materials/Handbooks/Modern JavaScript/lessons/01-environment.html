@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Module 01: JavaScript &amp; Development Environment | SkyNetix</title><link rel="stylesheet" href="../assets/style.css"><script src="../assets/app.js" defer></script><script src="../assets/demos.js" defer></script></head><body>
+<header><div class="brand">SKYNETIX SYSTEMS LLP <small>Modern JavaScript • Practical Source Code Workbook</small></div></header>
+<nav><a href="../index.html">⌂ Course Home</a><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" target="_blank" rel="noopener">MDN JavaScript Guide ↗</a></nav>
+<main><div class="hero"><p>MODULE 01 / 32</p><h1>JavaScript &amp; Development Environment</h1><p>How HTML, CSS and JavaScript work together; browser console; inline and external scripts; Node.js basics.</p></div><div class="layout"><aside class="sidebar"><h3>All modules</h3><div class="lesson-links"><a href="01-environment.html">01. JavaScript & Development Environment</a>
+<a href="02-first-program.html">02. First Program, Syntax & Comments</a>
+<a href="03-variables.html">03. Variables: let, const & var</a>
+<a href="04-data-types.html">04. Data Types & Type Conversion</a>
+<a href="05-operators.html">05. Operators & Expressions</a>
+<a href="06-decisions.html">06. Decisions: if, else & switch</a>
+<a href="07-loops.html">07. Loops & Repetition</a>
+<a href="08-functions.html">08. Functions & Parameters</a>
+<a href="09-scope-closures.html">09. Scope, Hoisting & Closures</a>
+<a href="10-strings.html">10. Strings & Template Literals</a>
+<a href="11-arrays.html">11. Arrays & Array Methods</a>
+<a href="12-objects.html">12. Objects & Object Methods</a>
+<a href="13-destructuring.html">13. Destructuring, Spread & Rest</a>
+<a href="14-map-set-builtins.html">14. Map, Set & Useful Built-ins</a>
+<a href="15-errors-debugging.html">15. Errors & Debugging</a>
+<a href="16-dom.html">16. DOM: Selecting & Changing Page Elements</a>
+<a href="17-events-forms.html">17. Browser Events & Forms</a>
+<a href="18-async.html">18. Asynchronous JavaScript: Callbacks, Promises & async/await</a>
+<a href="19-fetch-json.html">19. Fetch API & JSON</a>
+<a href="20-modules.html">20. ES Modules & Project Structure</a>
+<a href="21-classes.html">21. Classes & Object-Oriented JavaScript</a>
+<a href="22-storage-apis.html">22. Browser Storage & Web APIs</a>
+<a href="23-modern-features.html">23. Modern JavaScript Features & Best Practices</a>
+<a href="24-security-accessibility-performance.html">24. Security, Accessibility & Performance</a>
+<a href="25-testing.html">25. Testing & Code Quality</a>
+<a href="26-project-marks-calculator.html">26. Project 1: Student Marks Calculator</a>
+<a href="27-project-todo.html">27. Project 2: To-do List</a>
+<a href="28-project-product-filter.html">28. Project 3: Product Filter</a>
+<a href="29-project-weather.html">29. Project 4: Weather Dashboard (API Practice)</a>
+<a href="30-project-quiz.html">30. Project 5: Quiz Application</a>
+<a href="31-assignments.html">31. Practice Assignments & Answer Hints</a>
+<a href="32-quick-reference.html">32. Quick Reference & Glossary</a></div></aside><article class="content"><section class="intro panel"><h2>Learning goal</h2><p>How HTML, CSS and JavaScript work together; browser console; inline and external scripts; Node.js basics. Type each example, predict the output, run it, and change one value to see what happens.</p></section><div class="demo"><h3>Test JavaScript</h3><button id="demoButton">Run interaction</button><p id="demoOutput">Click the button.</p></div><h2>Worked examples</h2><p>Each example includes runnable JavaScript, a short explanation and an output area.</p>
+<section class="example">
+ <div class="example-head"><h3>Example 1: Browser console</h3><button data-run="1-1">▶ Run code</button></div>
+ <pre><code>console.log('Hello, JavaScript!');
+console.log('2 + 3 =', 2 + 3);</code></pre><div class="output" aria-live="polite">Click “Run code” to see console output.</div>
+ <div class="note"><b>Understand it:</b> Open DevTools → Console. Try changing the numbers.</div>
+</section>
+<section class="example">
+ <div class="example-head"><h3>Example 2: External JavaScript</h3><button data-run="1-2">▶ Run code</button></div>
+ <pre><code>// app.js
+console.log('Loaded from app.js');
+console.log(typeof document);</code></pre><div class="output" aria-live="polite">Click “Run code” to see console output.</div>
+ <div class="note"><b>Understand it:</b> Load with &lt;script src="app.js" defer&gt;&lt;/script&gt;.</div>
+</section>
+<section class="example">
+ <div class="example-head"><h3>Example 3: Check types</h3><button data-run="1-3">▶ Run code</button></div>
+ <pre><code>console.log(typeof 42);
+console.log(typeof 'SkyNetix');
+console.log(typeof true);</code></pre><div class="output" aria-live="polite">Click “Run code” to see console output.</div>
+ <div class="note"><b>Understand it:</b> typeof helps inspect values.</div>
+</section>
+<section class="example">
+ <div class="example-head"><h3>Example 4: Browser vs Node</h3><button data-run="1-4">▶ Run code</button></div>
+ <pre><code>console.log('This works in both browser and Node.js');
+// document.querySelector(...) is browser-only</code></pre><div class="output" aria-live="polite">Click “Run code” to see console output.</div>
+ <div class="note"><b>Understand it:</b> Run browser API code inside a web page.</div>
+</section>
+<section class="example">
+ <div class="example-head"><h3>Example 5: First interaction</h3><button data-run="1-5">▶ Run code</button></div>
+ <pre><code>document.querySelector('#demoButton').addEventListener('click', () =&gt; {
+  document.querySelector('#demoOutput').textContent = 'JavaScript is working!';
+});</code></pre><div class="output" aria-live="polite">Click “Run code” to see console output.</div>
+ <div class="note"><b>Understand it:</b> Click the button in the lesson demo.</div>
+</section><section class="panel intro"><h2>Practice task</h2><p>Rewrite one example without looking at the solution. Change the values, add one extra condition, and explain the output to a classmate.</p></section><div style="display:flex;justify-content:space-between;gap:12px;margin-top:20px"><span></span><a class="button" href="02-first-program.html">Next module →</a></div></article></div></main><footer>SkyNetix Systems LLP • Modern JavaScript Source Code • Module 01</footer></body></html>
