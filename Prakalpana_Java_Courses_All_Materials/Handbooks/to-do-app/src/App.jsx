@@ -1,51 +1,47 @@
+import { useState } from "react";
 import "./App.css";
-import TypeScriptTutorial from "./resources/ts-tutorial";
+import TodoTable from "./components/TodoTable";
+import NewTodoForm from "./components/NewTodoForm";
+
+const todos = [
+  {
+    rowNumber: "1",
+    rowDescription: "Learn JavaScript",
+    rowAssignedTo: "Akhilesh",
+  },
+  {
+    rowNumber: "2",
+    rowDescription: "Feed Dog",
+    rowAssignedTo: "Ishan",
+  },
+  {
+    rowNumber: "3",
+    rowDescription: "Get Haircut",
+    rowAssignedTo: "Sandip",
+  },
+];
 
 function App() {
+  const [todoList, setTodoList] = useState(todos);
+
+  const addTodo = (description, assigned) => {
+    const newTodo = {
+      rowNumber: (todoList.length + 1).toString(),
+      rowDescription: description,
+      rowAssignedTo: assigned,
+    };
+
+    setTodoList((previousTodos) => [...previousTodos, newTodo]);
+  };
+
   return (
-    <>
-      {/* TypeScript Tutorial Component */}
-      {/* <TypeScriptTutorial /> */}
+    <div className="full-table">
+      <h3>Your Todos</h3>
 
-      {/* Todo Table */}
-      <div className="full-table">
-        <div>
-          <h3>Your Todos</h3>
-        </div>
+      <TodoTable todos={todoList} />
 
-        <div>
-          <table>
-            <thead>
-              <tr>
-                <th>Sr #</th>
-                <th>Description</th>
-                <th>Assigned To</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              <tr>
-                <td>1.</td>
-                <td>Learn JavaScript</td>
-                <td>Akhilesh</td>
-              </tr>
-
-              <tr>
-                <td>2.</td>
-                <td>Feed Dog</td>
-                <td>Ishan</td>
-              </tr>
-
-              <tr>
-                <td>3.</td>
-                <td>Get Haircut</td>
-                <td>Sandip</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </>
+      <NewTodoForm addTodo={addTodo} />
+    </div>
   );
 }
 
