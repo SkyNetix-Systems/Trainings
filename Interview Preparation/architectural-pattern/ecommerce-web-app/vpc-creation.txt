@@ -1,0 +1,6 @@
+1. Create VPC
+2. Create IGW
+3. Create public/private subnets
+4. Create public/private route table & associate IGW with public subnet by creating route
+5. Assiciate public route table with public subnets
+6. Assiciate private route table with private subnets
