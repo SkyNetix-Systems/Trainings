@@ -1,0 +1,5 @@
+This section doesn't require resources because we do everything step-by-step in PowerPoint.
+
+I have added example XML files as a bonus in case you want to copy them into your system.
+
+If you do, you will have a few nice color schemes to use :)

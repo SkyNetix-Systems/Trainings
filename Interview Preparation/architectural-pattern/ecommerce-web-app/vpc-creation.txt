@@ -4,3 +4,9 @@
 4. Create public/private route table & associate IGW with public subnet by creating route
 5. Assiciate public route table with public subnets
 6. Assiciate private route table with private subnets
+
+1. Security, observability, CI/CD and operations
+2. Cognito Autorization/microservices
+3. DLQ?
+4. DR- Active-Active, Active-Passive
+5. EventBridge?

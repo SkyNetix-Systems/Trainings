@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain-Driven Design — Solution Architect's Playbook</title>
+<style>
+:root{--ink:#172033;--muted:#586579;--blue:#2457c5;--bluebg:#edf3ff;--teal:#087e78;--line:#dce3ee;--bg:#f5f7fb;--card:#fff;--amber:#9a5b00}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(135deg,#102849,#176d82);color:#fff;padding:52px 22px}.hero,main{max-width:1160px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;opacity:.82}h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.12;margin:.5rem 0 1rem}header p{max-width:850px;font-size:1.1rem;opacity:.94}
+main{padding:28px 20px 60px;display:grid;grid-template-columns:255px minmax(0,1fr);gap:26px}
+nav{position:sticky;top:18px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;max-height:calc(100vh - 36px);overflow:auto}nav strong{display:block;margin-bottom:10px}nav a{display:block;color:var(--muted);text-decoration:none;padding:5px 0;font-size:.9rem}nav a:hover{color:var(--blue)}
+article{min-width:0}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:25px;margin-bottom:20px;box-shadow:0 4px 18px rgba(20,40,80,.035)}
+h2{font-size:1.62rem;line-height:1.25;margin:0 0 14px}h3{font-size:1.17rem;margin:24px 0 8px}h4{margin:18px 0 6px}p{margin:8px 0 14px}ul,ol{padding-left:24px}li{margin:5px 0}
+.kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);font-weight:800}
+.pill{display:inline-block;background:var(--bluebg);color:var(--blue);padding:4px 10px;border-radius:99px;font-size:.8rem;font-weight:750}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.93rem}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:#f0f4fb}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101b30;color:#e7efff;padding:18px;border-radius:10px;font:13px/1.55 Consolas,monospace}
+code{background:#eef2f8;padding:2px 5px;border-radius:4px;font-family:Consolas,monospace}
+.callout{border-left:5px solid var(--teal);background:#f2fbfa;padding:15px 18px;border-radius:9px;margin:16px 0}.warning{border-left-color:#d08a19;background:#fff9ed}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.flow div{background:var(--bluebg);border:1px solid #d6e2ff;border-radius:10px;padding:12px;text-align:center;font-weight:650}.flow small{display:block;font-weight:400;color:var(--muted)}
+.mantra{background:#edf3ff;border-radius:12px;padding:17px;color:#173b87;font-weight:800}
+.checklist li{list-style:"☐  "}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:850px){main{display:block}nav{position:relative;top:auto;max-height:none;margin-bottom:20px}.flow{grid-template-columns:1fr}.panel{padding:19px}table{display:block;overflow-x:auto}}
+@media print{body{background:#fff}header{padding:28px}main{display:block;max-width:none}nav{display:none}.panel{box-shadow:none;break-inside:avoid}.flow{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+ <div class="eyebrow">Domain-Driven Design · Solution Architecture · Interview Preparation</div>
+ <h1>Designing Business Solutions with DDD</h1>
+ <p>A practical, step-by-step guide to discovering domain boundaries, modelling business behaviour, identifying bounded contexts and translating a business problem into a maintainable architecture.</p>
+ <span class="pill">Worked example: Electronics Buyback Platform</span>
+</div></header>
+<main>
+<nav><strong>Contents</strong>
+<a href="#why">1. Why DDD?</a><a href="#terms">2. DDD vocabulary</a><a href="#discover">3. Domain discovery</a>
+<a href="#events">4. Event storming</a><a href="#contexts">5. Bounded contexts</a><a href="#contextmap">6. Context mapping</a>
+<a href="#model">7. Tactical modelling</a><a href="#architecture">8. Architecture with DDD</a>
+<a href="#data">9. Data ownership</a><a href="#integration">10. Integration patterns</a>
+<a href="#work">11. Worked end-to-end example</a><a href="#interview">12. Interview approach</a>
+<a href="#mistakes">13. Pitfalls</a><a href="#checklist">14. Checklist</a>
+</nav>
+<article>
+<section class="panel" id="why">
+<div class="kicker">Start with the domain</div><h2>1. Why Domain-Driven Design?</h2>
+<p>Domain-Driven Design (DDD) is an approach to designing software around the business domain and its rules. It helps teams build a shared understanding of the business and structure software around meaningful business boundaries.</p>
+<p>DDD is especially useful when a business has complex rules, multiple workflows, different specialist teams or terminology that varies across departments.</p>
+<div class="callout"><strong>Architect's principle:</strong> Do not begin by splitting the system into technical services such as UserService, DatabaseService or NotificationService. First understand the business domains, subdomains, language and rules. Then decide how the software should be structured.</div>
+<h3>DDD is not the same as microservices</h3>
+<table><tr><th>DDD</th><th>Microservices</th></tr><tr><td>A way to understand and model the business domain.</td><td>An architectural style for independently deployable services.</td></tr><tr><td>Introduces concepts such as bounded contexts, aggregates and ubiquitous language.</td><td>Introduces service deployment, network communication and operational concerns.</td></tr><tr><td>Can be used in a monolith, modular monolith or distributed system.</td><td>Can be designed with or without strong DDD practices.</td></tr></table>
+<p><strong>Key takeaway:</strong> DDD helps discover boundaries. Microservices may be one way to deploy those boundaries, but they are not the starting assumption.</p>
+</section>
+
+<section class="panel" id="terms">
+<div class="kicker">Core concepts</div><h2>2. DDD vocabulary you must know</h2>
+<table><tr><th>Concept</th><th>Meaning</th><th>Electronics buyback example</th></tr>
+<tr><td>Domain</td><td>The business area being addressed.</td><td>Buying used electronics and reselling them.</td></tr>
+<tr><td>Subdomain</td><td>A distinct area of business capability.</td><td>Valuation, inspection, procurement, resale.</td></tr>
+<tr><td>Core domain</td><td>The capability that differentiates the business.</td><td>Trusted valuation and profitable buyback decisions.</td></tr>
+<tr><td>Supporting subdomain</td><td>Important capability that supports the core.</td><td>Inspection operations and pickup scheduling.</td></tr>
+<tr><td>Generic subdomain</td><td>Common capability that may use an existing solution.</td><td>Authentication, email and SMS delivery.</td></tr>
+<tr><td>Ubiquitous language</td><td>Shared vocabulary used by business and engineering.</td><td>Sell Request, Indicative Quote, Inspection, Final Offer, Purchase.</td></tr>
+<tr><td>Bounded context</td><td>A boundary within which a model and its language have a specific meaning.</td><td>Valuation context versus Inventory context.</td></tr>
+<tr><td>Entity</td><td>Object with identity and lifecycle.</td><td>SellRequest identified by request ID.</td></tr>
+<tr><td>Value object</td><td>Immutable concept defined by its values.</td><td>Money, ProductCondition, Address.</td></tr>
+<tr><td>Aggregate</td><td>Consistency boundary that protects business invariants.</td><td>Quotation aggregate controls offer status and validity.</td></tr>
+<tr><td>Domain event</td><td>A fact that has happened in the domain.</td><td>QuotationAccepted, PurchaseCompleted.</td></tr>
+<tr><td>Repository</td><td>Domain-oriented interface for loading and saving aggregates.</td><td>QuotationRepository.</td></tr>
+<tr><td>Domain service</td><td>Domain operation that does not naturally belong to one entity or value object.</td><td>Valuation policy using multiple domain inputs.</td></tr>
+</table>
+</section>
+
+<section class="panel" id="discover">
+<div class="kicker">Strategic design · discover</div><h2>3. Discover the domain before drawing architecture</h2>
+<h3>3.1 Understand the business objective</h3>
+<p>For the buyback business, the objective is to acquire pre-owned, working electronics from individuals at a commercially viable price, verify condition and ownership, pay the seller, then prepare and resell the item.</p>
+<h3>3.2 Identify stakeholders and domain experts</h3>
+<ul><li>Seller / customer</li><li>Valuation specialist or pricing team</li><li>Inspection engineer</li><li>Pickup and operations team</li><li>Procurement / purchase approver</li><li>Finance team</li><li>Inventory and resale team</li><li>Business owner</li></ul>
+<p>Interview domain experts. Ask them to explain real cases, exceptions, decisions, terminology and what makes a transaction profitable or invalid.</p>
+<h3>3.3 Discover business rules</h3>
+<ul><li>Which product categories are accepted?</li><li>What does “working condition” mean for each category?</li><li>How is an indicative quote calculated?</li><li>Who can approve a revised final offer?</li><li>When does the business legally and operationally own the item?</li><li>What checks establish ownership and provenance?</li><li>Can a purchase be cancelled after payment initiation?</li><li>When is an item eligible for resale?</li></ul>
+<div class="callout warning"><strong>Do not invent domain policy.</strong> For example, whether a device with a cracked screen is acceptable, or whether a quotation can be revised, is a business rule to discover and confirm with stakeholders.</div>
+<h3>3.4 Classify subdomains</h3>
+<table><tr><th>Subdomain</th><th>Type</th><th>Reason</th></tr>
+<tr><td>Valuation and offer strategy</td><td>Core</td><td>Directly affects competitiveness and margin.</td></tr>
+<tr><td>Inspection and grading</td><td>Core or supporting</td><td>Protects purchase quality and pricing accuracy.</td></tr>
+<tr><td>Purchase orchestration</td><td>Supporting</td><td>Coordinates acceptance, ownership transfer and acquisition.</td></tr>
+<tr><td>Inventory and resale</td><td>Core or supporting</td><td>Drives recovery value and stock turnover.</td></tr>
+<tr><td>Identity and notifications</td><td>Generic</td><td>Common capabilities often available from providers.</td></tr>
+<tr><td>Payment execution</td><td>Generic or supporting</td><td>May be delegated to a payment provider, while business payment policy remains internal.</td></tr></table>
+<p>Classification depends on the company's competitive strategy. A business that differentiates through resale operations may treat inventory and resale as core too.</p>
+</section>
+
+<section class="panel" id="events">
+<div class="kicker">Collaborative discovery</div><h2>4. Event Storming: discover behaviour and rules</h2>
+<p>Event Storming is a collaborative workshop technique. Business and technical participants map what happens in the business using domain events, commands, actors, policies and external systems.</p>
+<h3>4.1 The basic building blocks</h3>
+<table><tr><th>Element</th><th>Question it answers</th><th>Example</th></tr>
+<tr><td>Domain event</td><td>What happened?</td><td>SellRequestSubmitted</td></tr>
+<tr><td>Command</td><td>What is someone asking the system to do?</td><td>SubmitSellRequest</td></tr>
+<tr><td>Actor</td><td>Who or what initiates it?</td><td>Seller</td></tr>
+<tr><td>Policy</td><td>What reaction or rule follows an event?</td><td>When request submitted, request valuation.</td></tr>
+<tr><td>Read model</td><td>What information does a user need to see?</td><td>Seller's request status page</td></tr>
+<tr><td>External system</td><td>Which outside participant is involved?</td><td>Payment gateway</td></tr></table>
+<h3>4.2 Example event flow</h3>
+<pre>Seller
+  | SubmitSellRequest
+  v
+SellRequestSubmitted
+  | policy: request initial valuation
+  v
+ValuationRequested
+  |
+IndicativeQuotationGenerated
+  |
+Seller accepts
+  | AcceptQuotation
+  v
+QuotationAccepted
+  | policy: schedule inspection
+  v
+InspectionScheduled
+  |
+InspectionCompleted
+  |
+FinalOfferIssued
+  |
+FinalOfferAccepted
+  |
+PurchaseApproved
+  |
+PaymentInitiated
+  |
+PaymentSettled
+  |
+PurchaseCompleted
+  |
+InventoryItemCreated
+  |
+ItemListedForResale
+  |
+ResaleCompleted</pre>
+<h3>4.3 Look for hotspots</h3>
+<p>Mark uncertainty, disagreement, manual work, exceptions and risky decisions. Examples: quote expires while the seller is accepting it; inspection finds a different serial number; payment is pending; an item is already reserved for another buyer.</p>
+<div class="callout"><strong>Interview phrasing:</strong> “I would run a domain discovery or Event Storming session with business and operations experts to identify the commands, events, policies, exceptions and ownership boundaries before finalizing bounded contexts.”</div>
+</section>
+
+<section class="panel" id="contexts">
+<div class="kicker">Strategic design</div><h2>5. Identify bounded contexts</h2>
+<p>A bounded context is an explicit boundary within which a particular domain model and its language are consistent. The same word can mean different things in different contexts.</p>
+<h3>5.1 Candidate bounded contexts for the buyback platform</h3>
+<table><tr><th>Bounded context</th><th>Owns</th><th>Key language</th></tr>
+<tr><td>Customer & Identity</td><td>Customer profile, authentication references, contact preferences</td><td>Customer, Verified Contact</td></tr>
+<tr><td>Catalog</td><td>Supported categories, brands, models and product attributes</td><td>Product Model, Category</td></tr>
+<tr><td>Valuation</td><td>Pricing policies, market signals, estimated purchase value</td><td>Valuation, Price Estimate, Margin Policy</td></tr>
+<tr><td>Quotation</td><td>Offer versions, validity, acceptance and rejection</td><td>Indicative Quote, Final Offer, Quote Expiry</td></tr>
+<tr><td>Inspection</td><td>Inspection checklist, test results, grade and discrepancies</td><td>Inspection, Test Result, Condition Grade</td></tr>
+<tr><td>Procurement / Purchase</td><td>Purchase approval, acquisition record and ownership handover</td><td>Purchase, Acquisition, Seller Handover</td></tr>
+<tr><td>Payment</td><td>Payment instructions, attempts, settlement and reconciliation</td><td>Payment, Settlement, Reconciliation</td></tr>
+<tr><td>Inventory</td><td>Stock item, location, availability and inventory status</td><td>Inventory Item, Stock Status</td></tr>
+<tr><td>Resale</td><td>Listing, resale price, reservation and resale order</td><td>Listing, Buyer Order, Sale</td></tr>
+</table>
+<h3>5.2 Context map</h3>
+<pre>                 +------------------+
+                 | Customer &        |
+                 | Identity          |
+                 +--------+---------+
+                          |
+                          v
++---------+      +--------+---------+      +-------------+
+| Catalog |----->| Valuation        |----->| Quotation   |
++---------+      +------------------+      +------+------+
+                                                   |
+                                                   v
+                                           +-------+-------+
+                                           | Inspection    |
+                                           +-------+-------+
+                                                   |
+                                                   v
+                                           +-------+-------+
+                                           | Procurement / |
+                                           | Purchase      |
+                                           +---+-------+---+
+                                               |       |
+                                               v       v
+                                          +----+--+ +--+---------+
+                                          |Payment| | Inventory  |
+                                          +-------+ +------+-----+
+                                                           |
+                                                           v
+                                                    +------+-----+
+                                                    | Resale     |
+                                                    +------------+</pre>
+<p>This is a conceptual relationship view, not necessarily a strict call sequence. Actual context relationships and event ownership must be agreed by the teams.</p>
+<h3>5.3 How to recognize a boundary</h3>
+<ul><li>The business uses a distinct vocabulary or set of rules.</li><li>A team or business owner is accountable for the capability.</li><li>The data has a clear owner.</li><li>Changes in one area should not force unrelated areas to change.</li><li>The capability has distinct consistency, scaling or security needs.</li></ul>
+<div class="callout warning"><strong>Do not create too many contexts.</strong> A bounded context is a modelling boundary, not a checkbox. Two small capabilities with tightly coupled rules may belong together initially.</div>
+</section>
+
+<section class="panel" id="contextmap">
+<div class="kicker">Strategic design</div><h2>6. Context mapping and relationships</h2>
+<p>Once contexts are identified, define how they collaborate and which context owns each concept.</p>
+<table><tr><th>Pattern</th><th>Meaning</th><th>Example / use</th></tr>
+<tr><td>Customer-Supplier</td><td>One context provides a capability or model another depends on.</td><td>Catalog supplies product model data to Valuation.</td></tr>
+<tr><td>Conformist</td><td>Downstream context adopts upstream model because it cannot influence it.</td><td>Internal adapter follows a third-party provider's model.</td></tr>
+<tr><td>Anti-Corruption Layer (ACL)</td><td>Translates an external or upstream model into the local domain language.</td><td>Payment provider statuses mapped to internal PaymentStatus.</td></tr>
+<tr><td>Published Language</td><td>Shared, documented contract for integration.</td><td>Versioned PurchaseCompleted event schema.</td></tr>
+<tr><td>Open Host Service</td><td>A context exposes a defined interface for consumers.</td><td>Catalog API for approved product models.</td></tr>
+<tr><td>Shared Kernel</td><td>A small model deliberately shared by teams with coordinated changes.</td><td>Use sparingly; shared code creates coupling.</td></tr>
+</table>
+<h3>Example: payment provider integration with an ACL</h3>
+<pre>Purchase Context
+      |
+      v
+Payment Context (internal language)
+      |
+      v
+Payment Provider Adapter / ACL
+      |
+      v
+External Gateway API
+      |
+      v
+Provider-specific statuses and payloads
+
+ACL translates:
+"captured" / "success" / "pending"
+        into
+PaymentSettled / PaymentPending / PaymentFailed</pre>
+<p>The business domain should not depend directly on a vendor's field names, status codes or error semantics.</p>
+</section>
+
+<section class="panel" id="model">
+<div class="kicker">Tactical design</div><h2>7. Model the domain: entities, value objects and aggregates</h2>
+<h3>7.1 Entity versus value object</h3>
+<table><tr><th>Entity</th><th>Value object</th></tr><tr><td>Has identity that remains meaningful over time.</td><td>Defined by its values; generally immutable.</td></tr><tr><td>Has a lifecycle and may change state.</td><td>Replaced as a whole when values change.</td></tr><tr><td>Example: SellRequest, Quotation, Purchase.</td><td>Example: Money, Address, ProductCondition, IMEI value.</td></tr></table>
+<h3>7.2 Aggregate and aggregate root</h3>
+<p>An aggregate is a cluster of domain objects treated as one consistency boundary. The aggregate root is the only entry point through which outside code changes the aggregate. It protects invariants — rules that must always remain true.</p>
+<p>Example: Quotation aggregate rules might include:</p>
+<ul><li>A quotation must refer to a valid sell request.</li><li>An expired quotation cannot be accepted.</li><li>A rejected quotation cannot later become accepted.</li><li>Only the current valid offer version can be accepted.</li><li>Acceptance must be recorded once.</li></ul>
+<pre>Quotation (Aggregate Root)
+ ├── quotationId
+ ├── sellRequestId
+ ├── offerVersion
+ ├── amount: Money
+ ├── validUntil
+ ├── status
+ └── acceptance details
+
+Operations:
+ issue()
+ revise()
+ accept()
+ reject()
+ expire()
+
+Invariants:
+ - Only an active, unexpired offer can be accepted.
+ - An offer version cannot be accepted twice.
+ - A revised offer has a new version.</pre>
+<h3>7.3 Aggregate design rules</h3>
+<ul><li>Keep aggregates small and protect only invariants that must be consistent together.</li><li>Reference other aggregates by identity, not by large object graphs.</li><li>Do not make one giant aggregate for the entire customer journey.</li><li>Use domain events to notify other aggregates or contexts after a committed change.</li><li>Use optimistic concurrency where concurrent updates are possible.</li></ul>
+<h3>7.4 Domain service versus application service</h3>
+<table><tr><th>Domain service</th><th>Application service</th></tr><tr><td>Contains domain logic that does not naturally belong to one entity or value object.</td><td>Coordinates a use case: load aggregates, invoke domain behaviour, persist and publish outcomes.</td></tr><tr><td>Example: ValuationPolicy calculates a recommended offer from market value, condition and margin rules.</td><td>Example: GenerateQuotationUseCase coordinates catalog lookup, valuation and quotation creation.</td></tr></table>
+<h3>7.5 Domain event versus integration event</h3>
+<p>A domain event expresses a meaningful fact inside a domain model, such as <code>QuotationAccepted</code>. An integration event is a stable, published contract intended for other contexts or external consumers. They may have similar names, but should not automatically be the same class or schema.</p>
+</section>
+
+<section class="panel" id="architecture">
+<div class="kicker">Translate model into software</div><h2>8. Architecture using DDD</h2>
+<h3>8.1 A practical layered structure</h3>
+<pre>Presentation / API
+       |
+Application Layer
+(use cases, orchestration, authorization)
+       |
+Domain Layer
+(entities, value objects, aggregates,
+ domain services, domain events)
+       |
+Ports / Interfaces
+       |
+Infrastructure Adapters
+(database, Kafka, payment provider,
+ email, object storage)</pre>
+<p>The domain layer should contain business rules and should not depend on Spring, Kafka, a database vendor or a payment provider. Infrastructure implements interfaces needed by the application and domain.</p>
+<h3>8.2 Example Java package structure</h3>
+<pre>com.company.quotation
+ ├── api
+ │    ├── QuotationController.java
+ │    └── dto
+ ├── application
+ │    ├── GenerateQuotationUseCase.java
+ │    ├── AcceptQuotationUseCase.java
+ │    └── port
+ │         ├── ProductCatalogPort.java
+ │         └── QuotationRepository.java
+ ├── domain
+ │    ├── Quotation.java
+ │    ├── Money.java
+ │    ├── QuotationStatus.java
+ │    ├── ValuationPolicy.java
+ │    └── event
+ │         └── QuotationAccepted.java
+ └── infrastructure
+      ├── persistence
+      ├── messaging
+      └── catalogadapter</pre>
+<h3>8.3 Where Spring Boot fits</h3>
+<ul><li>Spring MVC controllers translate HTTP requests into application commands.</li><li>Application services coordinate use cases and transaction boundaries.</li><li>Domain objects enforce business invariants without framework dependencies.</li><li>Spring Data adapters implement repository interfaces.</li><li>Kafka adapters publish and consume integration events.</li><li>Provider adapters implement ports and translate external contracts.</li></ul>
+<div class="callout"><strong>Architecture choice:</strong> DDD works very well in a modular monolith. Enforce module boundaries in code first. Deploy modules separately only when independent deployment, ownership, scaling or resilience requirements justify the cost.</div>
+</section>
+
+<section class="panel" id="data">
+<div class="kicker">Persistence and ownership</div><h2>9. Data ownership and persistence</h2>
+<h3>9.1 Each bounded context owns its model</h3>
+<p>In a modular monolith, contexts may share one database server but should still have clear schema or module ownership and controlled access. In a microservices architecture, each service should own its persistence and expose data through APIs or events rather than allowing other services to write its tables.</p>
+<table><tr><th>Context</th><th>Example owned data</th></tr>
+<tr><td>Catalog</td><td>ProductModel, Category, supported attributes</td></tr><tr><td>Valuation</td><td>ValuationPolicy, MarketReference, ValuationResult</td></tr>
+<tr><td>Quotation</td><td>Quotation, OfferVersion, Acceptance</td></tr><tr><td>Inspection</td><td>Inspection, TestResult, ConditionGrade</td></tr>
+<tr><td>Purchase</td><td>Purchase, Handover, AcquisitionRecord</td></tr><tr><td>Payment</td><td>PaymentAttempt, Settlement, Reconciliation</td></tr>
+<tr><td>Inventory</td><td>InventoryItem, StockLocation, StockStatus</td></tr><tr><td>Resale</td><td>Listing, ResaleOrder, SalePrice</td></tr></table>
+<h3>9.2 Avoid shared database coupling</h3>
+<pre>Preferred:
+Quotation Context ---> Quotation-owned tables
+Inventory Context ---> Inventory-owned tables
+Payment Context ----> Payment-owned tables
+
+Avoid:
+Every service reads and writes every business table.</pre>
+<h3>9.3 Cross-context queries</h3>
+<p>For screens that need data from multiple contexts, consider an application-level composition API, a dedicated read model or a CQRS projection when query needs justify it. Do not bypass ownership by joining another context's private tables.</p>
+</section>
+
+<section class="panel" id="integration">
+<div class="kicker">Distributed collaboration</div><h2>10. Integration patterns, Kafka and consistency</h2>
+<h3>10.1 Synchronous versus asynchronous communication</h3>
+<table><tr><th>Use synchronous API when</th><th>Use asynchronous event when</th></tr><tr><td>The caller needs an immediate answer to continue.</td><td>Other contexts need to react to a fact that has occurred.</td></tr><tr><td>Example: check whether a product model is supported.</td><td>Example: notify Inventory after PurchaseCompleted.</td></tr></table>
+<h3>10.2 Example purchase completion event flow</h3>
+<pre>Purchase Context
+  1. Validate purchase invariants
+  2. Save Purchase as completed
+  3. Save outbox event in same DB transaction
+             |
+             v
+      Outbox Publisher
+             |
+             v
+   Kafka: PurchaseCompleted
+       /        |         \
+      v         v          v
+ Inventory  Notification  Analytics
+ Consumer    Consumer     Consumer</pre>
+<h3>10.3 Transactional outbox</h3>
+<p>Without an outbox, a service might commit its database transaction and then fail to publish the corresponding event. The outbox stores the business update and event record atomically. A separate publisher sends the event to Kafka. Consumers should be idempotent and handle duplicates.</p>
+<h3>10.4 Saga for multi-context business processes</h3>
+<p>A saga coordinates a long-running process across multiple contexts without a single distributed database transaction. It can be orchestrated by a process manager or coordinated through events. Define compensating actions where the business permits them.</p>
+<pre>Buyback Process Manager
+    |
+    +--> Quotation accepted
+    |
+    +--> Inspection approved
+    |
+    +--> Purchase approved
+    |
+    +--> Payment initiated
+             |
+       Payment result?
+         /       \
+     Settled    Failed
+       |           |
+       v           v
+  Complete     Retry / Manual
+  purchase     reconciliation
+
+Important:
+A payment that has settled cannot simply be
+"rolled back" by changing a database status.
+A refund or other compensating business action
+may be required.</pre>
+<h3>10.5 Consistency decisions</h3>
+<ul><li>Protect quote acceptance and offer-version invariants inside the Quotation context.</li><li>Protect purchase approval and acquisition rules inside Purchase.</li><li>Protect payment state transitions and reconciliation inside Payment.</li><li>Allow downstream analytics and notifications to update asynchronously.</li><li>Make eventual consistency visible in user experience, for example “purchase confirmed, inventory processing”.</li></ul>
+</section>
+
+<section class="panel" id="work">
+<div class="kicker">Worked example</div><h2>11. End-to-end DDD design for electronics buyback</h2>
+<h3>11.1 Business journey</h3>
+<div class="flow">
+<div>Seller submits item<small>Sell Request</small></div><div>Business values item<small>Indicative Quote</small></div><div>Seller accepts<small>Quote Accepted</small></div>
+<div>Item inspected<small>Condition and tests</small></div><div>Final offer agreed<small>Purchase approval</small></div><div>Payment settled<small>Acquisition complete</small></div>
+<div>Stock created<small>Inventory item</small></div><div>Item prepared<small>Quality / listing</small></div><div>Item resold<small>Resale order</small></div>
+</div>
+<h3>11.2 Context responsibilities</h3>
+<ol><li><strong>Customer:</strong> seller identity and contact profile.</li><li><strong>Catalog:</strong> valid categories, models and product attributes.</li><li><strong>Valuation:</strong> estimate a commercially viable purchase range.</li><li><strong>Quotation:</strong> issue, revise, expire, accept or reject offers.</li><li><strong>Inspection:</strong> record tests, discrepancies and condition grade.</li><li><strong>Purchase:</strong> enforce acquisition approval and handover rules.</li><li><strong>Payment:</strong> execute and reconcile seller payment.</li><li><strong>Inventory:</strong> track acquired equipment and availability.</li><li><strong>Resale:</strong> list and sell the item to a new buyer.</li></ol>
+<h3>11.3 Example domain invariants</h3>
+<table><tr><th>Context</th><th>Invariant / rule to validate</th></tr>
+<tr><td>Quotation</td><td>Only a valid, current offer version may be accepted.</td></tr>
+<tr><td>Inspection</td><td>An inspection result must identify the item and the checks performed.</td></tr>
+<tr><td>Purchase</td><td>Purchase cannot be finalized without required approvals and ownership checks.</td></tr>
+<tr><td>Payment</td><td>One purchase must not cause duplicate seller payments.</td></tr>
+<tr><td>Inventory</td><td>An acquired item must have a traceable purchase reference.</td></tr>
+<tr><td>Resale</td><td>Only an eligible and available inventory item can be sold.</td></tr></table>
+<p>These are candidate rules. Confirm the exact policy with the business stakeholders.</p>
+<h3>11.4 Example domain model for Quotation</h3>
+<pre>Quotation Aggregate
+-------------------
+Identity: quotationId
+Reference: sellRequestId
+Value: Money amount
+Version: offerVersion
+Validity: validUntil
+State: Draft / Issued / Accepted / Rejected / Expired
+
+Commands:
+IssueQuotation
+ReviseQuotation
+AcceptQuotation
+RejectQuotation
+ExpireQuotation
+
+Domain Events:
+QuotationIssued
+QuotationRevised
+QuotationAccepted
+QuotationRejected
+QuotationExpired</pre>
+<h3>11.5 Example use-case flow</h3>
+<pre>AcceptQuotationUseCase
+  1. Receive quotationId and offerVersion
+  2. Load Quotation aggregate from repository
+  3. Ask aggregate to accept(version, currentTime)
+  4. Aggregate checks status, expiry and version
+  5. Save aggregate in transaction
+  6. Persist domain event / outbox record
+  7. Publish integration event after commit
+
+If version is stale:
+  Reject command with a conflict response.</pre>
+<h3>11.6 Suggested integration events</h3>
+<table><tr><th>Event</th><th>Producer</th><th>Potential consumers</th></tr>
+<tr><td>SellRequestSubmitted</td><td>Customer / Request context</td><td>Valuation</td></tr>
+<tr><td>QuotationIssued</td><td>Quotation</td><td>Notification, customer read model</td></tr>
+<tr><td>QuotationAccepted</td><td>Quotation</td><td>Inspection scheduling / process manager</td></tr>
+<tr><td>InspectionCompleted</td><td>Inspection</td><td>Quotation, Purchase workflow</td></tr>
+<tr><td>PurchaseCompleted</td><td>Purchase</td><td>Payment, Inventory, Analytics</td></tr>
+<tr><td>PaymentSettled</td><td>Payment</td><td>Purchase workflow, Notification</td></tr>
+<tr><td>InventoryItemAvailable</td><td>Inventory</td><td>Resale</td></tr></table>
+<p>Choose event names and payloads based on business meaning. Include event ID, event type, schema version, aggregate ID, occurred-at timestamp and correlation/causation IDs where appropriate. Avoid publishing sensitive personal data unnecessarily.</p>
+</section>
+
+<section class="panel" id="interview">
+<div class="kicker">Interview execution</div><h2>12. How to present DDD in an interview</h2>
+<h3>Suggested 60-minute flow</h3>
+<table><tr><th>Time</th><th>What to do</th></tr>
+<tr><td>0–7 min</td><td>Understand business, actors, objective and assumptions.</td></tr>
+<tr><td>7–15 min</td><td>Discover workflows, business rules and exceptions with domain questions.</td></tr>
+<tr><td>15–23 min</td><td>Identify subdomains and classify core, supporting and generic.</td></tr>
+<tr><td>23–32 min</td><td>Run a lightweight Event Storming and identify candidate bounded contexts.</td></tr>
+<tr><td>32–42 min</td><td>Draw context map and high-level architecture.</td></tr>
+<tr><td>42–52 min</td><td>Deep dive into one critical aggregate, APIs, events and consistency.</td></tr>
+<tr><td>52–60 min</td><td>Discuss security, operations, trade-offs and evolution.</td></tr></table>
+<h3>Opening statement</h3>
+<div class="callout">“I would start by understanding the business domain and its terminology with the relevant stakeholders. I would identify the core and supporting subdomains, map the key business events and rules, and use that to discover bounded contexts. Then I would model the important aggregates and invariants, define context relationships and integration contracts, and select an implementation style — modular monolith or microservices — based on the actual deployment and scaling needs.”</div>
+<h3>Questions that demonstrate DDD thinking</h3>
+<ul><li>Who is the domain expert for valuation and inspection?</li><li>Does “product” mean the catalog model or the individual physical device?</li><li>What business fact marks the moment the company has acquired ownership?</li><li>Can a quotation be revised after acceptance? Under what circumstances?</li><li>Which rules must be enforced atomically?</li><li>Which team owns the source of truth for each business concept?</li><li>Which processes can be eventually consistent?</li><li>Where do external provider models need translation through an ACL?</li></ul>
+<h3>How to handle a challenge</h3>
+<p>If asked, “Why not make every bounded context a microservice?”, answer:</p>
+<blockquote>“A bounded context is a modelling boundary, not automatically a deployment boundary. I would first enforce the context boundary in code. I would extract it as a microservice when independent deployment, team ownership, scaling, availability or technology needs justify the distributed-systems cost.”</blockquote>
+</section>
+
+<section class="panel" id="mistakes">
+<div class="kicker">What to avoid</div><h2>13. Common DDD mistakes</h2>
+<table><tr><th>Mistake</th><th>Better practice</th></tr>
+<tr><td>Assuming each noun becomes an entity</td><td>Model identity, lifecycle and business meaning.</td></tr>
+<tr><td>One microservice per entity</td><td>Discover business boundaries and invariants first.</td></tr>
+<tr><td>One giant aggregate</td><td>Keep aggregates small and consistency-focused.</td></tr>
+<tr><td>Putting all logic in controllers or services</td><td>Keep business invariants in the domain model.</td></tr>
+<tr><td>Sharing database tables across contexts</td><td>Respect ownership; integrate through contracts.</td></tr>
+<tr><td>Publishing internal domain objects directly</td><td>Define stable integration event contracts.</td></tr>
+<tr><td>Using events for every interaction</td><td>Use synchronous APIs when an immediate answer is required.</td></tr>
+<tr><td>Ignoring domain experts</td><td>Collaborate and validate the model with the business.</td></tr>
+<tr><td>Overengineering with patterns</td><td>Use DDD depth where domain complexity warrants it.</td></tr></table>
+</section>
+
+<section class="panel" id="checklist">
+<div class="kicker">Reusable field guide</div><h2>14. DDD solution architect checklist</h2>
+<h3>Domain discovery</h3><ul class="checklist"><li>Business objective and value chain understood</li><li>Domain experts and stakeholders identified</li><li>Ubiquitous language captured</li><li>Business rules and exceptions documented</li><li>Core, supporting and generic subdomains classified</li></ul>
+<h3>Strategic design</h3><ul class="checklist"><li>Event Storming or equivalent discovery completed</li><li>Candidate bounded contexts identified</li><li>Context ownership and responsibilities documented</li><li>Context map and integration relationships defined</li><li>External models isolated using ACL where appropriate</li></ul>
+<h3>Tactical design</h3><ul class="checklist"><li>Entities and value objects identified</li><li>Aggregates and invariants defined</li><li>Repositories and domain services identified</li><li>Domain events distinguished from integration events</li><li>Application use cases and transaction boundaries defined</li></ul>
+<h3>Architecture and operations</h3><ul class="checklist"><li>Modular monolith vs microservices justified</li><li>Data ownership defined per context</li><li>API and event contracts versioned</li><li>Consistency and saga/compensation strategy addressed</li><li>Security, observability and failure handling addressed</li><li>Evolution and extraction roadmap defined</li></ul>
+<div class="mantra">DISCOVER THE DOMAIN → MODEL THE LANGUAGE → FIND THE BOUNDARIES → PROTECT THE INVARIANTS → DEFINE CONTEXT RELATIONSHIPS → DESIGN THE DEPLOYMENT</div>
+<p><strong>Final principle:</strong> DDD is about making the software model reflect the business model. The best design is not the one with the most aggregates, events or microservices. It is the simplest design that accurately protects the business rules and can evolve with the business.</p>
+</section>
+</article>
+</main>
+<footer>Domain-Driven Design · Solution Architect Interview Playbook</footer>
+</body>
+</html>

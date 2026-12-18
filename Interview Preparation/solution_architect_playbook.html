@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Solution Architect's Playbook</title>
+<style>
+:root{--ink:#172033;--muted:#586579;--brand:#2457c5;--brand2:#eaf0ff;--line:#dce3ee;--bg:#f5f7fb;--card:#fff;--green:#147a52}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(135deg,#132b59,#2861c8);color:white;padding:54px 22px}
+.hero{max-width:1100px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;opacity:.8}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:.5rem 0 1rem}header p{max-width:760px;font-size:1.12rem;opacity:.94}
+main{max-width:1100px;margin:28px auto;padding:0 20px 60px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px}
+nav{position:sticky;top:18px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;max-height:calc(100vh - 36px);overflow:auto}
+nav strong{display:block;margin-bottom:10px}nav a{display:block;color:var(--muted);text-decoration:none;padding:5px 0;font-size:.9rem}nav a:hover{color:var(--brand)}
+article{min-width:0}.intro,.section,.callout{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px;box-shadow:0 4px 18px rgba(20,40,80,.035)}
+h2{font-size:1.65rem;margin:0 0 14px;line-height:1.25}h3{font-size:1.16rem;margin:24px 0 8px}h4{margin:18px 0 6px}
+p{margin:8px 0 14px}ul,ol{padding-left:24px}li{margin:5px 0}
+.kicker{color:var(--brand);font-weight:750;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:#f0f4fb}
+code{background:#eef2f8;padding:2px 5px;border-radius:4px;font-family:Consolas,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101b30;color:#e7efff;padding:18px;border-radius:10px;font:13px/1.55 Consolas,monospace}
+.callout{border-left:5px solid var(--brand);background:#fafdff}.callout strong{color:var(--brand)}
+.pill{display:inline-block;background:var(--brand2);color:var(--brand);border-radius:99px;padding:4px 10px;font-size:.8rem;font-weight:700}
+.checklist li{list-style:"☐  ";padding-left:5px}
+.mantra{font-size:1.1rem;font-weight:800;color:#173b87;background:#edf3ff;border-radius:12px;padding:18px}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:800px){main{display:block}nav{position:relative;top:auto;max-height:none;margin-bottom:20px}.intro,.section,.callout{padding:20px}table{display:block;overflow-x:auto}}
+@media print{body{background:white}header{padding:28px}main{display:block;max-width:none;margin:0}nav{display:none}.intro,.section,.callout{box-shadow:none;break-inside:avoid;border:1px solid #bbb}a{color:inherit} }
+</style>
+</head>
+<body>
+<header>
+ <div class="hero">
+  <div class="eyebrow">Solution Architect / Technical Architect Interview Preparation</div>
+  <h1>The Solution Architect's Playbook</h1>
+  <p>A step-by-step framework to design business solutions from scratch — from understanding an unfamiliar problem to presenting a scalable, secure and production-ready architecture.</p>
+  <span class="pill">Practical interview guide</span>
+ </div>
+</header>
+<main>
+<nav>
+ <strong>On this page</strong>
+ <a href="#mindset">1. Solutioning mindset</a>
+ <a href="#framework">2. The 12-step framework</a>
+ <a href="#universal">3. Universal approach</a>
+ <a href="#interview">4. Interview-room strategy</a>
+ <a href="#mistakes">5. Common mistakes</a>
+ <a href="#checklist">6. Architect checklist</a>
+ <a href="#practice">7. Practice plan</a>
+ <a href="#mantra">8. The key lesson</a>
+</nav>
+<article>
+<section class="intro">
+ <div class="kicker">The core idea</div>
+ <h2>Don't start with microservices. Start with the business.</h2>
+ <p>An architect's challenge is not simply to name technologies. It is to understand an unfamiliar business, discover what it needs, translate that into capabilities and workflows, and then design a solution that meets the business and technical constraints.</p>
+ <div class="mantra">Business Problem → Requirements → Workflow → Capabilities → Boundaries → Architecture → Data → Integration → Security → Scalability → Trade-offs → Delivery</div>
+ <p><strong>The goal:</strong> build a repeatable thinking process that works for electronics buyback, food delivery, banking, insurance, e-commerce, logistics and other domains.</p>
+</section>
+
+<section class="section" id="mindset">
+ <div class="kicker">Part 1</div><h2>1. The solutioning mindset</h2>
+ <h3>What is expected from a Solution Architect?</h3>
+ <ol>
+  <li>Understand the business objective and problem.</li><li>Identify stakeholders and their expectations.</li>
+  <li>Discover functional and non-functional requirements.</li><li>Understand workflows and business rules.</li>
+  <li>Identify business capabilities and system boundaries.</li><li>Design application, data and integration architecture.</li>
+  <li>Address security, scalability, reliability and operations.</li><li>Explain risks, trade-offs and the delivery roadmap.</li>
+ </ol>
+ <div class="callout"><strong>Example:</strong> For a used-electronics buyback business, first understand how a customer submits a device, how the business values and inspects it, how a purchase is approved and paid, and what happens to the device afterward. Only then discuss services and technology.</div>
+ <h3>Business value chain</h3>
+ <p>Customer acquisition → Product submission → Valuation → Inspection → Purchase → Inventory → Resale → Revenue.</p>
+</section>
+
+<section class="section" id="framework">
+ <div class="kicker">Part 2</div><h2>2. The 12-step solutioning framework</h2>
+ <table><thead><tr><th>Step</th><th>Activity</th><th>Expected output</th></tr></thead><tbody>
+ <tr><td>1</td><td>Understand business problem</td><td>Problem statement</td></tr><tr><td>2</td><td>Identify stakeholders</td><td>Stakeholder map</td></tr>
+ <tr><td>3</td><td>Ask discovery questions</td><td>Business understanding and assumptions</td></tr><tr><td>4</td><td>Identify requirements</td><td>Functional and non-functional requirements</td></tr>
+ <tr><td>5</td><td>Define business workflows</td><td>Process flows and exceptions</td></tr><tr><td>6</td><td>Identify business capabilities</td><td>Capability map</td></tr>
+ <tr><td>7</td><td>Define system boundaries</td><td>Context diagram</td></tr><tr><td>8</td><td>Design high-level architecture</td><td>HLD and component view</td></tr>
+ <tr><td>9</td><td>Design data and APIs</td><td>Domain model and API contracts</td></tr><tr><td>10</td><td>Address security and reliability</td><td>Production-readiness design</td></tr>
+ <tr><td>11</td><td>Identify risks and trade-offs</td><td>Architecture decisions</td></tr><tr><td>12</td><td>Define implementation roadmap</td><td>Phased delivery plan</td></tr>
+ </tbody></table>
+
+ <h3>Step 1 — Understand the business problem</h3>
+ <p>Clarify what the organization is trying to achieve, who it serves, how it creates value and how it earns revenue.</p>
+ <h4>Discovery prompts</h4>
+ <ul><li>What is the primary business objective?</li><li>Who are the customers and other actors?</li><li>What products or services are offered?</li><li>How does the business generate revenue?</li><li>Is this a new business or an existing process being digitized?</li><li>What operational challenges must be solved?</li></ul>
+ <p><strong>Output:</strong> a concise problem statement and business value chain.</p>
+
+ <h3>Step 2 — Identify stakeholders and expectations</h3>
+ <table><tr><th>Stakeholder</th><th>Typical expectation</th></tr>
+ <tr><td>Customer / end user</td><td>Simple experience, transparency, speed and trust</td></tr><tr><td>Business administrator</td><td>Operational control and approvals</td></tr>
+ <tr><td>Operations team</td><td>Efficient workflows and exception handling</td></tr><tr><td>Finance team</td><td>Accurate, auditable transactions</td></tr>
+ <tr><td>Business owner</td><td>Profitability, visibility and growth</td></tr><tr><td>External partners</td><td>Reliable, secure integrations</td></tr></table>
+ <p>Design for all relevant stakeholders, not only the customer-facing application.</p>
+
+ <h3>Step 3 — Ask business discovery questions</h3>
+ <h4>Business model</h4><ul><li>Online, offline or both?</li><li>Who owns the product or service being transacted?</li><li>How does the business make money?</li><li>Are third parties involved?</li></ul>
+ <h4>Customer experience</h4><ul><li>How does a user start and complete the process?</li><li>Can the user amend, cancel or reject?</li><li>What information and documents are required?</li></ul>
+ <h4>Operations and finance</h4><ul><li>Who verifies or approves the transaction?</li><li>What happens when information is incorrect?</li><li>What are the payment, refund and reconciliation rules?</li></ul>
+ <h4>Scale and technology</h4><ul><li>Expected users, transactions and peak load?</li><li>Geographic coverage and availability expectations?</li><li>Existing enterprise systems and external APIs?</li><li>Regulatory, privacy or retention constraints?</li></ul>
+ <div class="callout"><strong>Architect's technique:</strong> If the interviewer cannot provide exact numbers, state reasonable assumptions, label them as assumptions and continue. Do not stall while waiting for perfect requirements.</div>
+
+ <h3>Step 4 — Identify functional and non-functional requirements</h3>
+ <p><strong>Functional requirements (FR)</strong> describe what the system must do. For an electronics buyback example:</p>
+ <ul><li>Customer registration and authentication</li><li>Product category and model management</li><li>Product submission and image upload</li><li>Valuation and quotation generation</li><li>Quotation acceptance, rejection or revision</li><li>Pickup scheduling and physical inspection</li><li>Purchase approval and payment</li><li>Inventory, resale and reporting</li></ul>
+ <p><strong>Non-functional requirements (NFR)</strong> describe how well the system must operate.</p>
+ <table><tr><th>Quality attribute</th><th>Design consideration</th><th>Illustrative target / approach</th></tr>
+ <tr><td>Performance</td><td>API response time</td><td>P95 below 500 ms for selected normal APIs</td></tr>
+ <tr><td>Availability</td><td>Service uptime</td><td>99.9%, subject to business needs</td></tr>
+ <tr><td>Scalability</td><td>Growth and peak traffic</td><td>Horizontal scaling</td></tr>
+ <tr><td>Security</td><td>Data and access protection</td><td>TLS, encryption at rest, RBAC</td></tr>
+ <tr><td>Reliability</td><td>Duplicate or lost transactions</td><td>Idempotency and durable messaging</td></tr>
+ <tr><td>Resilience</td><td>Dependency failures</td><td>Timeouts, retries, circuit breakers</td></tr>
+ <tr><td>Observability</td><td>Operational visibility</td><td>Logs, metrics and distributed traces</td></tr>
+ <tr><td>Recoverability</td><td>Disaster recovery</td><td>Defined RPO and RTO</td></tr></table>
+ <p>Targets must be agreed with stakeholders and validated against budget, risk and service-level needs.</p>
+
+ <h3>Step 5 — Define business workflows</h3>
+ <p>For each process identify its trigger, inputs, processing, business decisions, outputs and exceptions.</p>
+ <pre>Customer submits product
+        ↓
+Product details and images captured
+        ↓
+Initial valuation and quotation
+        ↓
+Customer accepts?
+   No → Close request
+   Yes
+        ↓
+Pickup / physical inspection
+        ↓
+Condition matches?
+   No → Revised quotation → Customer decision
+   Yes
+        ↓
+Purchase approval and payment
+        ↓
+Inventory creation
+        ↓
+Prepare for resale</pre>
+ <h4>Always explore exception scenarios</h4>
+ <ul><li>Incomplete or incorrect submission</li><li>Unknown product model</li><li>Failed inspection</li><li>Customer rejects revised offer</li><li>Pickup failure or cancellation</li><li>Payment timeout or ambiguous payment status</li><li>Downstream inventory update failure</li><li>Duplicate requests or concurrent approvals</li></ul>
+
+ <h3>Step 6 — Identify business capabilities</h3>
+ <p>A capability is something the business must be able to do. Capabilities help reveal potential application modules and domain boundaries.</p>
+ <pre>Electronics Buyback Business
+ ├── Customer Management
+ ├── Product Catalog
+ ├── Valuation
+ ├── Quotation Management
+ ├── Inspection
+ ├── Purchase Management
+ ├── Payment Management
+ ├── Inventory
+ ├── Resale
+ └── Reporting and Analytics</pre>
+ <div class="callout"><strong>Important:</strong> One capability does not automatically equal one microservice. A capability may be a module in a modular monolith or a separately deployed service, depending on domain boundaries, ownership, scaling and operational needs.</div>
+
+ <h3>Step 7 — Define system boundaries and external actors</h3>
+ <p>Decide what the platform owns and what is provided by external systems.</p>
+ <ul><li>Payment gateway</li><li>SMS, email and OTP provider</li><li>Maps and location provider</li><li>Market pricing data provider</li><li>Device or identity verification provider</li><li>Accounting or tax system</li></ul>
+ <pre>Customer ───────┐
+ Administrator ─┼── Buyback Platform ── Payment Gateway
+ Inspector ─────┘          │             SMS / Email Provider
+                           ├──────────── Maps / Location API
+                           ├──────────── Pricing Provider
+                           └──────────── Object Storage</pre>
+ <p>Define clear interfaces and avoid coupling core business rules to a particular third-party vendor.</p>
+
+ <h3>Step 8 — Design high-level architecture</h3>
+ <p>Choose the architecture style based on the requirements, not fashion.</p>
+ <h4>Questions before choosing microservices</h4>
+ <ul><li>Is independent deployment genuinely needed?</li><li>Do capabilities need independent scaling?</li><li>Are separate teams responsible for distinct domains?</li><li>Can the organization operate distributed systems reliably?</li><li>Does the business justify the additional complexity?</li></ul>
+ <p>For a new business or small team, a modular monolith is often a sensible starting point. Extract services when clear business or operational drivers emerge. For a large enterprise target architecture, explain the microservice option and its costs.</p>
+ <h4>Example logical architecture</h4>
+ <pre>Customer Web / Mobile     Admin Portal     Inspector App
+          \                  |                 /
+                   CDN / WAF
+                       |
+                  API Gateway
+                       |
+       Identity, Access and Business APIs
+                       |
+    +------------------+------------------+
+    | Customer | Product | Valuation       |
+    | Quote    | Inspect | Purchase        |
+    | Payment  | Inventory | Resale        |
+    +------------------+------------------+
+                       |
+             Owned data stores
+                       |
+          Event bus / asynchronous jobs
+             /          |          \
+       Notification  Analytics   Integrations
+                       |
+             Cloud infrastructure</pre>
+ <p>In a microservices implementation, services should own their data. Avoid a shared database that allows every service to read and write every table.</p>
+
+ <h3>Step 9 — Design data model and APIs</h3>
+ <h4>Core domain entities</h4>
+ <table><tr><th>Entity</th><th>Purpose</th></tr>
+ <tr><td>Customer</td><td>Customer profile and contact information</td></tr><tr><td>Product</td><td>Brand, model and category master</td></tr>
+ <tr><td>SellRequest</td><td>Customer request to sell an item</td></tr><tr><td>ProductImage</td><td>Uploaded product images and metadata</td></tr>
+ <tr><td>Quotation</td><td>Indicative and revised offers with validity</td></tr><tr><td>Inspection</td><td>Condition checks and inspection outcome</td></tr>
+ <tr><td>Purchase</td><td>Confirmed acquisition record</td></tr><tr><td>Payment</td><td>Payment attempt, status and gateway reference</td></tr>
+ <tr><td>Inventory</td><td>Purchased item and stock status</td></tr><tr><td>ResaleOrder</td><td>Subsequent sale to a buyer</td></tr></table>
+ <h4>Example REST API surface</h4>
+ <table><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr>
+ <tr><td>POST</td><td>/customers</td><td>Register customer</td></tr><tr><td>POST</td><td>/sell-requests</td><td>Submit equipment</td></tr>
+ <tr><td>GET</td><td>/sell-requests/{id}</td><td>Retrieve request</td></tr><tr><td>POST</td><td>/sell-requests/{id}/images</td><td>Upload image metadata / initiate upload</td></tr>
+ <tr><td>POST</td><td>/sell-requests/{id}/valuate</td><td>Request valuation</td></tr><tr><td>GET</td><td>/quotations/{id}</td><td>View quotation</td></tr>
+ <tr><td>POST</td><td>/quotations/{id}/accept</td><td>Accept offer</td></tr><tr><td>POST</td><td>/inspections</td><td>Record inspection</td></tr>
+ <tr><td>POST</td><td>/purchases</td><td>Confirm purchase</td></tr><tr><td>POST</td><td>/payments</td><td>Initiate payment</td></tr>
+ <tr><td>GET</td><td>/inventory</td><td>Search inventory</td></tr></table>
+ <p>Apply validation, authorization, pagination, API versioning, correlation IDs and suitable HTTP status codes. Use idempotency keys for operations that must not be duplicated.</p>
+
+ <h3>Step 10 — Database, events and consistency</h3>
+ <h4>Technology considerations</h4>
+ <ul><li><strong>PostgreSQL:</strong> suitable for structured transactional data, relationships and integrity constraints.</li><li><strong>Redis:</strong> cache frequently accessed data or support rate limiting where appropriate.</li><li><strong>Object storage:</strong> store product images and inspection documents outside the relational database.</li><li><strong>Search index:</strong> introduce only if product discovery or filtering requirements justify it.</li></ul>
+ <h4>Where Kafka fits</h4>
+ <p>After a purchase is completed, inventory, notifications, finance and analytics may need to react. Publish a business event so these independent consumers can process it asynchronously.</p>
+ <pre>Purchase Service
+      |
+      | Database transaction
+      v
+Purchase DB + Outbox record
+      |
+      v
+Outbox Publisher
+      |
+      v
+Kafka: PurchaseCompleted
+      |
+      +------ Inventory Consumer
+      +------ Notification Consumer
+      +------ Finance Consumer
+      +------ Analytics Consumer</pre>
+ <p><strong>Transactional outbox:</strong> save the purchase change and event record in the same database transaction. A publisher then delivers the event. Consumers should be idempotent because messages may be delivered more than once.</p>
+ <h4>Choose consistency intentionally</h4>
+ <ul><li>Purchase approval and financial ledger updates need strong transactional controls.</li><li>Analytics dashboards can usually be eventually consistent.</li><li>Notifications can be asynchronous.</li><li>Inventory projections may be updated asynchronously, with clear rules preventing overselling.</li></ul>
+
+ <h3>Step 11 — Security, reliability and operations</h3>
+ <h4>Security</h4>
+ <ul><li>OAuth 2.0 / OpenID Connect for identity where appropriate.</li><li>Role-based and resource-level authorization.</li><li>TLS in transit and encryption at rest.</li><li>Secret management and key rotation.</li><li>Input validation, rate limiting and audit trails.</li><li>Secure file upload, malware scanning where appropriate, and access-controlled object storage.</li><li>Mask sensitive data in logs and restrict retention.</li></ul>
+ <h4>Payment failure handling</h4>
+ <ol><li>Create a unique payment transaction and idempotency key.</li><li>Call the payment provider with a controlled timeout.</li><li>Accept and validate signed webhooks.</li><li>Handle duplicate callbacks safely.</li><li>If the result is ambiguous, mark it pending or unknown and reconcile with the provider.</li><li>Do not blindly initiate a second charge because the first request timed out.</li></ol>
+ <h4>Resilience patterns</h4>
+ <table><tr><th>Failure / risk</th><th>Possible approach</th></tr>
+ <tr><td>Temporary dependency failure</td><td>Bounded retry with exponential backoff and jitter</td></tr><tr><td>Dependency outage</td><td>Timeouts and circuit breaker</td></tr>
+ <tr><td>Duplicate event delivery</td><td>Idempotent consumer and deduplication</td></tr><tr><td>Repeated message failure</td><td>Dead-letter queue and operational replay process</td></tr>
+ <tr><td>Traffic spike</td><td>Autoscaling, queues and rate limits</td></tr><tr><td>Database bottleneck</td><td>Query tuning, indexes, connection pool management and capacity planning</td></tr></table>
+ <h4>Observability</h4>
+ <p>Use centralized logs, metrics, distributed traces, alerts and business KPIs. Monitor request volume, quotation acceptance, inspection rejection, purchase cycle time, payment failure, inventory ageing and margin per resale item.</p>
+
+ <h3>Step 12 — Trade-offs, risks and delivery roadmap</h3>
+ <table><tr><th>Decision</th><th>Trade-off to explain</th></tr>
+ <tr><td>Modular monolith vs microservices</td><td>Simpler operations and delivery vs independent deployment and scaling</td></tr>
+ <tr><td>Relational vs NoSQL database</td><td>Transactions and relationships vs flexible models and access-pattern-specific scale</td></tr>
+ <tr><td>REST vs events</td><td>Immediate response and request/response semantics vs decoupled asynchronous processing</td></tr>
+ <tr><td>ECS vs EKS</td><td>Simpler managed container operations vs Kubernetes flexibility and operational overhead</td></tr>
+ <tr><td>Cache vs no cache</td><td>Lower read latency vs invalidation and consistency complexity</td></tr></table>
+ <h4>Phased delivery</h4>
+ <ol><li><strong>MVP:</strong> customer registration, product submission, images, quotation, inspection, purchase approval and payment.</li><li><strong>Operational expansion:</strong> pickup scheduling, inventory, resale, notifications, reporting and multi-location support.</li><li><strong>Intelligent platform:</strong> automated market valuation, image-assisted assessment, fraud detection and advanced analytics.</li></ol>
+</section>
+
+<section class="section" id="universal">
+ <div class="kicker">Part 3</div><h2>3. Apply the same framework to any business</h2>
+ <p>The domain changes, but the method remains the same. Discover the business, identify capabilities, understand workflows and then design the system.</p>
+ <table><tr><th>Business problem</th><th>Core capabilities</th></tr>
+ <tr><td>Food delivery</td><td>Restaurant, menu, order, dispatch, delivery, payment</td></tr>
+ <tr><td>Banking</td><td>Customer, account, transaction, payment, compliance</td></tr>
+ <tr><td>Insurance</td><td>Policy, underwriting, claims, settlement</td></tr>
+ <tr><td>E-commerce</td><td>Catalog, cart, order, payment, fulfilment</td></tr>
+ <tr><td>Logistics</td><td>Shipment, tracking, fleet, routing, delivery</td></tr>
+ <tr><td>Healthcare</td><td>Patient, appointment, medical record, billing</td></tr>
+ <tr><td>Electronics buyback</td><td>Customer, valuation, inspection, purchase, inventory, resale</td></tr></table>
+ <div class="callout"><strong>Reusable sequence:</strong> Business objective → Stakeholders → Discovery → FR/NFR → Workflow → Capabilities → Boundaries → HLD → Data/API → Integration → Security/reliability → Trade-offs/roadmap.</div>
+</section>
+
+<section class="section" id="interview">
+ <div class="kicker">Part 4</div><h2>4. How to handle the interview room</h2>
+ <h3>Suggested structure for a 60-minute interview</h3>
+ <table><tr><th>Time</th><th>Activity</th></tr>
+ <tr><td>0–5 min</td><td>Understand business objective</td></tr><tr><td>5–12 min</td><td>Ask discovery questions and establish assumptions</td></tr>
+ <tr><td>12–20 min</td><td>Identify requirements and workflows</td></tr><tr><td>20–28 min</td><td>Identify capabilities and system boundaries</td></tr>
+ <tr><td>28–40 min</td><td>Draw and explain high-level architecture</td></tr><tr><td>40–48 min</td><td>Discuss data, APIs and integrations</td></tr>
+ <tr><td>48–55 min</td><td>Discuss security, scalability and failure handling</td></tr><tr><td>55–60 min</td><td>Explain trade-offs and roadmap</td></tr></table>
+ <h3>Opening statement to practise</h3>
+ <blockquote>“When approaching this problem, I would first like to understand the business objective, stakeholders and operational workflow. I will establish the functional and non-functional requirements, identify business capabilities and system boundaries, and then translate those into a suitable architecture. I will also discuss scalability, security, reliability and implementation trade-offs.”</blockquote>
+ <h3>Eight useful discovery questions</h3>
+ <ol><li>What is the primary business objective?</li><li>Who are the actors and stakeholders?</li><li>What is the end-to-end business workflow?</li><li>What are the expected transaction volumes and peak periods?</li><li>What are the availability and performance expectations?</li><li>Which external systems must be integrated?</li><li>Which business transactions are most critical?</li><li>What failure scenarios must the solution handle?</li></ol>
+ <p>When new requirements are introduced, acknowledge the change, identify which parts of the design are affected and explain the trade-off. Do not panic or defend an earlier assumption as if it cannot change.</p>
+</section>
+
+<section class="section" id="mistakes">
+ <div class="kicker">Part 5</div><h2>5. Common mistakes to avoid</h2>
+ <table><tr><th>Common mistake</th><th>Better approach</th></tr>
+ <tr><td>Starting with microservices</td><td>Start with business capabilities and boundaries</td></tr>
+ <tr><td>Selecting Kafka immediately</td><td>Identify asynchronous workflows and delivery needs</td></tr>
+ <tr><td>Designing database first</td><td>Understand workflows, entities and invariants first</td></tr>
+ <tr><td>Ignoring stakeholders</td><td>Identify customer, operations, finance and business needs</td></tr>
+ <tr><td>Designing only the happy path</td><td>Explore exceptions, retries, cancellations and reconciliation</td></tr>
+ <tr><td>Ignoring business economics</td><td>Understand revenue, cost, margin and operational viability</td></tr>
+ <tr><td>Overengineering the MVP</td><td>Deliver incrementally and evolve based on evidence</td></tr>
+ <tr><td>Drawing without explaining</td><td>Explain why each component and interaction exists</td></tr></table>
+ <h3>HLD versus LLD</h3>
+ <p><strong>HLD</strong> covers major components, system boundaries, communication, technology choices, data ownership and integrations.</p>
+ <p><strong>LLD</strong> covers class design, method signatures, detailed schemas, algorithms and internal implementation.</p>
+ <p>Establish HLD first. Go into LLD when asked or when a detailed design decision is necessary to explain a critical risk.</p>
+</section>
+
+<section class="section" id="checklist">
+ <div class="kicker">Part 6</div><h2>6. Reusable Solution Architect checklist</h2>
+ <h3>Business understanding</h3><ul class="checklist"><li>Business objective identified</li><li>Revenue model understood</li><li>Stakeholders identified</li><li>Business workflow documented</li><li>Business constraints identified</li></ul>
+ <h3>Requirements</h3><ul class="checklist"><li>Functional requirements documented</li><li>Non-functional requirements documented</li><li>Volume and scale assumptions established</li><li>Critical business rules identified</li><li>Exception scenarios documented</li></ul>
+ <h3>Architecture</h3><ul class="checklist"><li>Business capabilities identified</li><li>Domain boundaries identified</li><li>System context diagram created</li><li>Architecture style selected and justified</li><li>Component diagram created</li><li>Communication patterns defined</li><li>Data ownership defined</li></ul>
+ <h3>Technical design</h3><ul class="checklist"><li>Database choices justified</li><li>Core entities identified</li><li>API contracts identified</li><li>Event-driven workflows identified</li><li>External integrations identified</li><li>Caching strategy considered</li><li>Security architecture defined</li></ul>
+ <h3>Production readiness</h3><ul class="checklist"><li>Availability and resilience addressed</li><li>Idempotency and consistency addressed</li><li>Observability addressed</li><li>Backup and disaster recovery considered</li><li>Deployment strategy defined</li><li>Cost and operational complexity considered</li></ul>
+ <h3>Delivery</h3><ul class="checklist"><li>MVP defined</li><li>Implementation phases defined</li><li>Risks and trade-offs explained</li></ul>
+</section>
+
+<section class="section" id="practice">
+ <div class="kicker">Part 7</div><h2>7. Practice plan</h2>
+ <p>Do not only read architecture documents. Practise producing an architecture under time constraints, then explain and defend it aloud.</p>
+ <h3>One-hour practice routine</h3>
+ <table><tr><th>Duration</th><th>Practice activity</th></tr>
+ <tr><td>5 minutes</td><td>Understand the business and state assumptions</td></tr><tr><td>5 minutes</td><td>Identify stakeholders and discovery questions</td></tr>
+ <tr><td>10 minutes</td><td>Write requirements and workflows</td></tr><tr><td>10 minutes</td><td>Identify capabilities and system boundaries</td></tr>
+ <tr><td>15 minutes</td><td>Draw the HLD</td></tr><tr><td>10 minutes</td><td>Explain data, integrations, security and reliability</td></tr>
+ <tr><td>5 minutes</td><td>Summarize trade-offs and delivery phases</td></tr></table>
+ <h3>Suggested interview exercises</h3>
+ <table><tr><th>Scenario</th><th>Difficulty</th><th>Concepts to explore</th></tr>
+ <tr><td>Used electronics buyback</td><td>Intermediate</td><td>Valuation, inspection, purchase lifecycle</td></tr>
+ <tr><td>Food delivery platform</td><td>Intermediate</td><td>Order lifecycle, dispatch and delivery</td></tr>
+ <tr><td>Online shopping platform</td><td>Intermediate</td><td>Catalog, inventory, orders and payments</td></tr>
+ <tr><td>Loan origination</td><td>Advanced</td><td>Workflow, rules, documents and compliance</td></tr>
+ <tr><td>Payment processing</td><td>Advanced</td><td>Idempotency, consistency and reconciliation</td></tr>
+ <tr><td>Logistics tracking</td><td>Advanced</td><td>Events, geospatial data and tracking</td></tr>
+ <tr><td>Ride-hailing</td><td>Advanced</td><td>Location, matching and concurrency</td></tr>
+ <tr><td>Banking transactions</td><td>Advanced</td><td>Ledger, consistency and security</td></tr>
+ <tr><td>Video streaming</td><td>Advanced</td><td>CDN, storage and media delivery</td></tr></table>
+</section>
+
+<section class="section" id="mantra">
+ <div class="kicker">Part 8</div><h2>8. The most important lesson</h2>
+ <p>A developer may begin by naming implementation components. An architect discovers the business, identifies its capabilities and boundaries, and then justifies an architecture that fits its constraints.</p>
+ <div class="mantra">BUSINESS → REQUIREMENTS → WORKFLOW → CAPABILITIES → BOUNDARIES → ARCHITECTURE → DATA → INTEGRATION → SECURITY → SCALABILITY → TRADE-OFFS → DELIVERY</div>
+ <p><strong>Never skip the first six steps.</strong></p>
+ <p>You do not need to know every business domain before entering an interview. You need to know how to discover an unfamiliar domain and systematically convert it into a workable solution.</p>
+ <div class="callout"><strong>Final reminder:</strong> An architect does not win an interview by naming the most technologies. An architect wins by asking the right questions, making clear assumptions, explaining decisions and showing how the solution delivers business value.</div>
+</section>
+</article>
+</main>
+<footer>Solution Architect's Playbook · Interview preparation guide</footer>
+</body>
+</html>
