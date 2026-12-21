@@ -1,0 +1,255 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
+/* Loads variable DM Sans font (normal & italic, optical size, weights 100-1000) with swap fallback */
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+/* Loads Bebas Neue display font with swap fallback */
+
+@import "tailwindcss"; /* Imports Tailwind CSS v4 core layers and utilities */
+
+.trending-rank {
+    font-size: clamp(4.5rem, 8.5vw, 7.25rem);
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 2.5px rgba(226, 232, 240, 0.72);
+    font-variant-numeric: tabular-nums;
+}
+
+@theme {
+    /* Starts Tailwind v4 theme token definitions */
+    --color-primary: #030014; /* Defines custom primary deep navy/black color token */
+    --color-light-100: #cecefb; /* Defines soft lavender-white surface/text color token */
+    --color-light-200: #a8b5db; /* Defines muted periwinkle-gray color token */
+    --color-gray-100: #9ca4ab; /* Defines neutral slate-gray text color token */
+    --color-dark-100: #0f0d23; /* Defines elevated dark card background color token */
+    --font-dm-sans: DM Sans, sans-serif; /* Registers font-dm-sans utility with sans-serif fallback */
+    --breakpoint-xs: 480px; /* Adds a custom xs responsive breakpoint at 480px */
+    --background-image-hero-pattern: url("/hero-bg.png"); /* Registers bg-hero-pattern utility pointing to public/hero-bg.png */
+} /* Ends @theme block */
+
+@layer base {
+    /* Places element resets/defaults inside Tailwind's base layer */
+    body { /* Targets the document body */
+        font-family: "DM Sans", serif; /* Sets default body font stack (note: serif fallback differs from --font-dm-sans) */
+        font-optical-sizing: auto; /* Lets the browser adjust variable font glyphs for optical size */
+        background: #030014; /* Sets fallback page background to deep navy/black */
+    }
+
+    /* Ends body rule */
+    h1 { /* Targets top-level headings */
+        @apply mx-auto max-w-4xl text-center text-5xl font-bold leading-tight tracking-[-1%] text-white sm:text-[64px] sm:leading-[76px];
+        /* Centers, constrains width, styles bold white hero typography, and scales on sm+ */
+    }
+
+    /* Ends h1 rule */
+    h2 { /* Targets secondary section headings */
+        @apply text-2xl font-bold text-white sm:text-3xl;
+        /* Sets bold white heading size, growing slightly on sm+ screens */
+    }
+
+    /* Ends h2 rule */
+    main { /* Targets the main page container */
+        @apply min-h-screen relative bg-primary;
+        /* Ensures full-viewport height, positioning context, and primary background */
+    }
+
+    /* Ends main rule */
+    header { /* Targets the page header */
+        @apply sm:mt-10 mt-5;
+        /* Adds top margin: 20px by default, 40px on sm+ screens */
+    }
+
+    /* Ends header rule */
+    header img { /* Targets images inside the header */
+        @apply w-full max-w-lg h-auto object-contain mx-auto drop-shadow-md;
+        /* Responsive width up to 512px, preserves aspect ratio, centers, adds subtle shadow */
+    }
+
+    /* Ends header img rule */
+}
+
+/* Ends @layer base */
+
+@layer components {
+    /* Places reusable component classes inside Tailwind's components layer */
+    .pattern { /* Decorative hero backdrop layer */
+        @apply bg-hero-pattern w-full h-screen bg-center bg-cover absolute z-0;
+        /* Full-width/viewport-height centered cover background behind content */
+    }
+
+    /* Ends .pattern */
+    .wrapper { /* Main content container */
+        @apply px-5 py-12 xs:p-10 max-w-7xl mx-auto flex flex-col relative z-10;
+        /* Responsive padding, max width, centered column flex layout above .pattern */
+    }
+
+    /* Ends .wrapper */
+    .trending { /* Trending movies carousel section */
+        @apply mt-20;
+        /* Adds 80px top spacing */
+
+        & ul { /* Nested list of trending items */
+            @apply flex flex-row overflow-y-auto gap-5 -mt-10 w-full hide-scrollbar;
+            /* Horizontal row with scroll, 20px gap, negative top overlap, hidden scrollbar */
+        }
+
+        /* Ends .trending ul */
+
+        & ul li { /* Individual trending item */
+            @apply min-w-[230px] flex flex-row items-center;
+            /* Prevents shrinking below 230px and aligns rank/poster horizontally */
+        }
+
+        /* Ends .trending ul li */
+
+        & ul li p { /* Rank number text next to poster */
+            @apply fancy-text mt-[22px] text-nowrap;
+            /* Applies oversized stroked display font, slight downward offset, no line wrap */
+        }
+
+        /* Ends .trending ul li p */
+
+        & ul li img { /* Trending movie poster */
+            @apply w-[127px] h-[163px] rounded-lg object-cover -ml-3.5;
+            /* Fixed poster dimensions, rounded corners, cropped fit, slight left overlap */
+        }
+
+        /* Ends .trending ul li img */
+    }
+
+    /* Ends .trending */
+    .search { /* Search bar container */
+        @apply w-full bg-light-100/5 px-4 py-3 rounded-lg mt-10 max-w-3xl mx-auto;
+        /* Translucent surface, padding, rounded corners, centered up to 768px */
+
+        & div { /* Input wrapper */
+            @apply relative flex items-center;
+            /* Anchors absolute search icon and vertically centers children */
+        }
+
+        /* Ends .search div */
+
+        & img { /* Search icon */
+            @apply absolute left-2 h-5 w-5;
+            /* Pins 20x20 icon near the left edge */
+        }
+
+        /* Ends .search img */
+
+        & input { /* Search text field */
+            @apply w-full bg-transparent py-2 sm:pr-10 pl-10 text-base text-gray-200 placeholder-light-200 outline-hidden;
+            /* Full width, transparent fill, left room for icon, styled text/placeholder, no focus outline */
+        }
+
+        /* Ends .search input */
+    }
+
+    /* Ends .search */
+    .all-movies { /* Catalog section wrapper */
+        @apply space-y-9;
+        /* Adds 36px vertical spacing between children */
+
+        & ul { /* Movie cards grid */
+            @apply grid grid-cols-1 gap-5 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4;
+            /* Responsive 1 -> 2 -> 3 -> 4 column grid with 20px gaps */
+        }
+
+        /* Ends .all-movies ul */
+    }
+
+    /* Ends .all-movies */
+    .movie-card { /* Individual movie card */
+        @apply bg-dark-100 p-5 rounded-2xl shadow-inner shadow-light-100/10;
+        /* Dark card surface, 20px padding, large radius, subtle inner highlight */
+
+        & img { /* Poster image inside card */
+            @apply rounded-lg h-auto w-full;
+            /* Rounded corners and full-width aspect-preserving scaling */
+        }
+
+        /* Ends .movie-card img */
+
+        & h3 { /* Movie title */
+            @apply text-white font-bold text-base line-clamp-1;
+            /* Bold white title truncated to a single line with ellipsis */
+        }
+
+        /* Ends .movie-card h3 */
+
+        & .content { /* Metadata row under title */
+            @apply mt-2 flex flex-row items-center flex-wrap gap-2;
+            /* Top spacing, wrapping horizontal flex row, 8px gap */
+        }
+
+        /* Ends .movie-card .content */
+
+        & .rating { /* Rating badge container */
+            @apply flex flex-row items-center gap-1;
+            /* Aligns star icon and score horizontally with tight gap */
+        }
+
+        /* Ends .movie-card .rating */
+
+        & .rating img { /* Star/rating icon */
+            @apply size-4 object-contain;
+            /* 16x16 icon fitted without cropping */
+        }
+
+        /* Ends .movie-card .rating img */
+
+        & .rating p { /* Numeric rating text */
+            @apply font-bold text-base text-white;
+            /* Bold white rating value */
+        }
+
+        /* Ends .movie-card .rating p */
+
+        & .content span { /* Metadata separator dot/pipe */
+            @apply text-sm text-gray-100;
+            /* Smaller muted gray separator text */
+        }
+
+        /* Ends .movie-card .content span */
+
+        & .content .lang { /* Language label */
+            @apply capitalize text-gray-100 font-medium text-base;
+            /* Capitalizes language code/name in medium gray text */
+        }
+
+        /* Ends .movie-card .content .lang */
+
+        & .content .year { /* Release year label */
+            @apply text-gray-100 font-medium text-base;
+            /* Medium gray release year text */
+        }
+
+        /* Ends .movie-card .content .year */
+    }
+
+    /* Ends .movie-card */
+}
+
+/* Ends @layer components */
+
+@utility text-gradient {
+    /* Defines custom text-gradient utility in Tailwind v4 */
+    @apply bg-linear-to-r from-[#D6C7FF] to-[#AB8BFF] bg-clip-text text-transparent; /* Left-to-right purple gradient clipped to transparent text */
+} /* Ends text-gradient utility */
+
+@utility fancy-text {
+    /* Defines custom fancy-text utility for oversized rank numbers */
+    -webkit-text-stroke: 5px rgba(206, 206, 251, 0.5); /* Adds 5px semi-transparent lavender outline */
+    font-size: 190px; /* Sets large display numeral size */
+    font-family: "Bebas Neue", sans-serif; /* Uses condensed Bebas Neue font */
+} /* Ends fancy-text utility */
+
+@utility hide-scrollbar {
+    /* Defines custom scrollbar-hiding utility */
+    -ms-overflow-style: none; /* Hides scrollbars in legacy Edge/IE */
+    scrollbar-width: none; /* Hides scrollbars in Firefox */
+    &::-webkit-scrollbar { /* Targets WebKit/Blink scrollbar pseudo-element */
+        display: none; /* Hides scrollbars in Chrome, Safari, Edge, and WebStorm preview */
+    }
+
+    /* Ends webkit scrollbar rule */
+} /* Ends hide-scrollbar utility */
