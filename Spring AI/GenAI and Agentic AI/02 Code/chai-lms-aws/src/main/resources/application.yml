@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: chai-lms
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+server:
+  shutdown: graceful

@@ -1,0 +1,11 @@
+kafka-storage.bat random-uuid
+
+kafka-storage.bat format --standalone -t fghAcLF6Q2yoLhB9SkgTHQ -c "D:\SkyNetix\kafka_2.13-4.4.0\config\server.properties"
+
+kafka-storage.bat format --standalone -t fghAcLF6Q2yoLhB9SkgTHQ -c "D:\SkyNetix\kafka_2.13-4.4.0\config\server.properties"
+
+$env:KAFKA_HEAP_OPTS="-Xmx1G -Xms1G"
+
+kafka-server-start.bat "D:\SkyNetix\kafka_2.13-4.4.0\config\server.properties"
+
+kafka-topics.bat --create --topic quickstart-events --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1

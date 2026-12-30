@@ -1,0 +1,443 @@
+{
+  "info": {
+    "_postman_id": "0940a38f-d02c-4c5d-9236-b815d1082afe",
+    "name": "04 Embeddings and RAG with Qdrant",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8731187"
+  },
+  "item": [
+    {
+      "name": "Index notes 01",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"projectId\": \"plotluck\",\n    \"source\": \"ux-feedback\",\n    \"content\": \"Beta testers keep getting lost on the settings page. They say the left sidebar labels are unclear and they cannot find billing.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/knowledge",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "knowledge"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Index notes 02",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"projectId\": \"plotluck\",\n    \"source\": \"pricing-notes\",\n    \"content\": \"PlotLuck Pro costs 29 dollars per month. Annual plans get two months free. Students get 40 percent off with a .edu email.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/knowledge",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "knowledge"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Index notes 03",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"projectId\": \"plotluck\",\n    \"source\": \"support-policy\",\n    \"content\": \"Refund requests must be opened within 14 days of purchase. Approved refunds are paid back to the original payment method in 5 business days.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/knowledge",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "knowledge"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Index QDrantDB",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIiwic3ViamVjdCI6ImFwaS1rZXk6MzhlMzI1OWUtMWUxMS00ZjhhLWFhMmUtODg1Y2QwY2UzOTBiIn0.BYVlbnCdrB8mLeVTjU46fjw9K8rmbbVSFcG2Rtdo25I"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"field_name\": \"projectId\",\n  \"field_schema\": \"keyword\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://90551450-d116-4b98-bcba-c731fde0231e.us-west-1-0.aws.cloud.qdrant.io:6333/collections/sidequest_knowledge/index",
+          "protocol": "https",
+          "host": [
+            "90551450-d116-4b98-bcba-c731fde0231e",
+            "us-west-1-0",
+            "aws",
+            "cloud",
+            "qdrant",
+            "io"
+          ],
+          "port": "6333",
+          "path": [
+            "collections",
+            "sidequest_knowledge",
+            "index"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Query the RAG 01",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/knowledge/search?projectId=plotluck&query=users cannot find billing in the menu",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "knowledge",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "projectId",
+              "value": "plotluck"
+            },
+            {
+              "key": "query",
+              "value": "users cannot find billing in the menu"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Query the RAG 02",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/knowledge/search?projectId=plotluck&query=how much is the monthly plan and student discount",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "knowledge",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "projectId",
+              "value": "plotluck"
+            },
+            {
+              "key": "query",
+              "value": "how much is the monthly plan and student discount"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Query the RAG 03",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/knowledge/search?projectId=plotluck&query=when do refunds arrive after approval",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "knowledge",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "projectId",
+              "value": "plotluck"
+            },
+            {
+              "key": "query",
+              "value": "when do refunds arrive after approval"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ingest a RAG Document 1",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"projectId\": \"plotluck\",\n  \"source\": \"launch-notes.md\",\n  \"content\": \"PlotLuck Launch Notes\\n\\nOverview\\nPlotLuck helps friend groups pick a movie night title without spoiling endings. Each member ranks preferences privately. The app computes a group match score and suggests three titles. PlotLuck is designed for small groups of 2 to 8 people and works best when everyone rates at least five titles before the final suggestion runs.\\n\\nOnboarding\\nNew users create an account with email, then join or create a watch party. A host shares a six-character invite code that expires after 24 hours. Guests can join without paying during the free trial. During onboarding, PlotLuck asks for preferred genres, deal-breakers such as horror or subtitles, and average watch time available that night. Skipping deal-breakers reduces suggestion quality because the matching algorithm cannot exclude titles the group will reject.\\n\\nPricing\\nPlotLuck Free supports one active watch party and basic matching. PlotLuck Pro costs 29 dollars per month or 290 dollars per year. Annual plans include two months free. Students with a verified .edu email receive 40 percent off Pro. Teams of more than eight people should use PlotLuck Groups, which starts at 99 dollars per month and includes shared history and admin controls. Billing renews automatically unless cancelled at least 24 hours before the renewal date.\\n\\nAccessibility\\nPlotLuck aims for WCAG 2.2 AA on the web client. Keyboard navigation is supported across ranking and invite flows. Screen reader labels are required on all rating controls. High-contrast mode can be enabled in Settings. Captions and audio-description availability are shown as filters when browsing titles. Color is never the only signal for match strength; score text is always visible beside the color bar.\\n\\nDeployment\\nThe API runs as a Spring Boot service behind a reverse proxy. Production requires HTTPS, managed secrets for the OpenAI API key, and a dedicated Qdrant collection per environment. Feature flags control beta matching experiments. Rolling deploys keep at least one healthy instance. Database migrations must complete before traffic switches. Staging must use a separate vector collection so demo embeddings never mix with production knowledge.\\n\\nRefund Policy\\nRefund requests must be opened within 14 days of purchase through the billing portal. Approved refunds return to the original payment method within 5 business days. Partial-month Pro refunds are prorated only for annual plans cancelled after a confirmed billing error. Free-trial conversions are refundable within 7 days if no Groups features were used. Chargebacks without contacting support first may result in account review. Promotional credits are non-refundable and expire 90 days after issue.\\n\\nSupport\\nEmail support@plotluck.example for billing and access issues. Pro customers get priority response within one business day. Security reports should go to security@plotluck.example and must not include live credentials. Product feedback can be filed from Settings, Feedback. Do not paste private invite codes into public tickets.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/knowledge",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "knowledge"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ingest a RAG Document 2",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"projectId\": \"plotluck\",\n  \"source\": \"beta-feedback.md\",\n  \"content\": \"Beta Feedback Summary\\n\\nWeek 1\\nSeveral testers said the settings page is hard to scan. The left sidebar labels feel unclear, especially Billing and Invite Codes. Two users could not find where to cancel Pro. One host reported that invite codes expired while guests were still joining, which blocked a party of six.\\n\\nWeek 2\\nMatching quality improved after deal-breakers became required. Groups that skipped genre preferences got oddly mixed suggestions. Mobile ranking felt slow when rating more than twenty titles. Testers asked for a way to pin one must-watch title before the algorithm runs.\\n\\nWeek 3\\nAccessibility testers praised keyboard ranking but flagged missing focus outlines on the final suggestion cards. One VoiceOver user could not hear match percentage text. Support volume spiked around refund timing questions after the first paid cohort converted from trial.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/knowledge",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "knowledge"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Query the RAG Document",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/knowledge/search?projectId=plotluck&query=Feature flags control beta matching experiments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "knowledge",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "projectId",
+              "value": "plotluck"
+            },
+            {
+              "key": "query",
+              "value": "Feature flags control beta matching experiments"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Manual RAG 01",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"projectId\": \"plotluck\",\n    \"question\": \"How much is PlotLuck Pro monthly and yearly, and is there a student discount?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/rag/manual",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "rag",
+            "manual"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Manual RAG 02",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"projectId\": \"plotluck\",\n    \"question\": \"How do guests join a watch party and how long does the invite code last?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/rag/manual",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "rag",
+            "manual"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Manual RAG 03",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"projectId\": \"plotluck\",\n    \"question\": \"Within how many days can I request a refund, and when does the money arrive?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/rag/manual",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "rag",
+            "manual"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Advisory RAG",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"projectId\": \"plotluck\",\n    \"question\": \"How much is PlotLuck Pro monthly and yearly, and is there a student discount?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/rag/advisor",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "rag",
+            "advisor"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

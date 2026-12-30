@@ -1,0 +1,168 @@
+{
+  "info": {
+    "_postman_id": "9a2797ef-e6f1-4071-b54e-1c0d8a109aaf",
+    "name": "02 Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8731187"
+  },
+  "item": [
+    {
+      "name": "Get all desks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:9010/spaces/desks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9010",
+          "path": [
+            "spaces",
+            "desks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get desk by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:9010/spaces/desks/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9010",
+          "path": [
+            "spaces",
+            "desks",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get all bookings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:9020/bookings/core",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9020",
+          "path": [
+            "bookings",
+            "core"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get booking by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:9020/bookings/core/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9020",
+          "path": [
+            "bookings",
+            "core",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "One to another service",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:9010/spaces/desks/fetchBookings",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9010",
+          "path": [
+            "spaces",
+            "desks",
+            "fetchBookings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API Gateway",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/spaces/desks/fetchBookings",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "spaces",
+            "desks",
+            "fetchBookings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API Gateway - Reserve Booking",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\t\"memberName\": \"Alex Kumar\",\n\t\"items\": [\n\t\t{\n\t\t\t\"deskId\": 1,\n\t\t\t\"hours\": 4\n\t\t},\n\t\t{\n\t\t\t\"deskId\": 2,\n\t\t\t\"hours\": 3\n\t\t}\n\t]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/bookings/core/create-booking",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "bookings",
+            "core",
+            "create-booking"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

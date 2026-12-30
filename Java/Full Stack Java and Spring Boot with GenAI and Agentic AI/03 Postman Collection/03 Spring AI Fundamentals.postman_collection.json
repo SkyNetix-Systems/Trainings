@@ -1,0 +1,128 @@
+{
+  "info": {
+    "_postman_id": "0220d794-d21a-4506-baba-ee3998634743",
+    "name": "03 Spring AI Fundamentals",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8731187"
+  },
+  "item": [
+    {
+      "name": "SideQuest - Briefs",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"idea\": \"I want to build an app for gym fitness\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/briefs",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "briefs"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SideQuest - Briefs Copy",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"idea\": \"I want to build an app for gym fitness\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/briefs",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "briefs"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SideQuest - Pitch (Streaming)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"idea\": \"I want to build an app for gym fitness\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/briefs/pitch",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "briefs",
+            "pitch"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SideQuest - Pitch (Streaming) Copy",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"idea\": \"I want to build an app for gym fitness\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/briefs/pitch",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "briefs",
+            "pitch"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

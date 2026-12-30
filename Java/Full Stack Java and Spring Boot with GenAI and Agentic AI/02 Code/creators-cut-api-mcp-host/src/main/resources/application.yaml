@@ -1,0 +1,33 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+
+spring:
+  application:
+    name: creators-cut-api-mcp-host
+
+  ai:
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY}
+      timeout: 60s
+      max-retries: 2
+      chat:
+        options:
+          mode: ${ANTHROPIC_CHAT_MODEL:claude-sonnet-4-6}
+          temperature: 0.2
+
+      tools:
+        limits:
+          max-caller-per-tool-default: 3
+          max-total-tool-calls: 10
+          on-limit-exceeded: THROW
+
+      mcp:
+        client:
+          type: SYNC
+          request-timeout: 10s
+          streamable-http:
+            connections:
+              creator-workspace:
+                url: http://localhost:8081
+                endpoint: /mcp

@@ -1,0 +1,39 @@
+services:
+  lms-db:
+    image: postgres:17
+    container_name: lms-db
+    environment:
+      POSTGRES_DB: chai_lms
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+    volumes:
+      - lms-db-data:/var/lib/postgresql/data
+    networks:
+      - lms-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d chai_lms"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  lms-service:
+    build:
+      context: .
+    ports:
+      - "8090:8080"
+    environment:
+      DATABASE_URL: jdbc:postgresql://lms-db:5432/chai_lms
+      DATABASE_USERNAME: admin
+      DATABASE_PASSWORD: password
+      SPRING_PROFILE_ACTIVE: local
+    depends_on:
+      lms-db:
+        condition: service_healthy
+    networks:
+      - lms-network
+
+volumes:
+  lms-db-data:
+
+networks:
+  lms-network:

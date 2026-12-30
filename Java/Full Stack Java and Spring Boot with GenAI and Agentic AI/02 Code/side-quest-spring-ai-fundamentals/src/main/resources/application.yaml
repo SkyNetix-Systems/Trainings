@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: side-quest
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL:gpt-4.1-mini}

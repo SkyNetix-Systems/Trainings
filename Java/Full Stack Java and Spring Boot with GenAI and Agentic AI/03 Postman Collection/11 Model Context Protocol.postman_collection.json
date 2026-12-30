@@ -1,0 +1,40 @@
+{
+  "info": {
+    "_postman_id": "aa158870-68d0-492a-8296-38cfa4cfc7c5",
+    "name": "11 Model Context Protocol",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8731187"
+  },
+  "item": [
+    {
+      "name": "Consuming MCP Tools from a Spring AI Host",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"creatorId\": \"chai-trails\",\n    \"recordingId\": \"jaipur-food-walk\",\n    \"goal\": \"Find two standalone moments that fit this creator's style. Explain why.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/mcp/creator-cuts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "mcp",
+            "creator-cuts"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

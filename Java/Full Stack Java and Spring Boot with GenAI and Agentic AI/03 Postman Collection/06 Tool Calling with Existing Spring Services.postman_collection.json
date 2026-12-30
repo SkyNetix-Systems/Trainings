@@ -1,0 +1,107 @@
+{
+  "info": {
+    "_postman_id": "3f090bda-a918-409e-83e1-d8d88d835a11",
+    "name": "06 Tool Calling with Existing Spring Services",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8731187"
+  },
+  "item": [
+    {
+      "name": "01 Call it before involving Claude",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/workspace/recordings/jaipur-food-walk",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "workspace",
+            "recordings",
+            "jaipur-food-walk"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02 Tool-calling request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"creatorId\": \"chai-trails\",\n    \"recordingId\": \"jaipur-food-walk\",\n    \"question\": \"Which moment would make a strong chai Reel, and which creator rule should shape it?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/creator-tools/ask",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "creator-tools",
+            "ask"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03 Supporting workspace endpoints - 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/workspace/creators/chai-trails",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "workspace",
+            "creators",
+            "chai-trails"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04 Supporting workspace endpoints - 2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/workspace/creators/chai-trails/open-slots",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "workspace",
+            "creators",
+            "chai-trails",
+            "open-slots"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

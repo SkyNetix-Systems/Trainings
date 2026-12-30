@@ -1,0 +1,97 @@
+name: Verify and deploy chai lms
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Build Java 25 application image
+        run: docker build --tag chai-lms:${{ github.sha }} .
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.environment-url }}
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      EB_APPLICATION_NAME: ${{ vars.EB_APPLICATION_NAME }}
+      EB_ENVIRONMENT_NAME: ${{ vars.EB_ENVIRONMENT_NAME }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Build Elastic Beanstalk source bundle
+        run: |
+          rm -rf deployment chai-lms.zip
+          mkdir deployment
+          cp Dockerfile .dockerignore mvnw pom.xml deployment/
+          cp -R .mvn src deployment/
+          cd deployment
+          zip --recurse-paths ../chai-lms.zip .
+
+      - name: Authenticate to AWS with GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Deploy to Elastic Beanstalk
+        id: deploy
+        uses: aws-actions/aws-elasticbeanstalk-deploy@v1.0.8
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          application-name: ${{ env.EB_APPLICATION_NAME }}
+          environment-name: ${{ env.EB_ENVIRONMENT_NAME }}
+          version-label: ${{ github.sha }}
+          deployment-package-path: chai-lms.zip
+          create-application-if-not-exists: false
+          create-environment-if-not-exists: false
+          wait-for-deployment: true
+          wait-for-environment-recovery: true
+          option-settings: |
+            [
+              {
+                "Namespace": "aws:elasticbeanstalk:application:environment",
+                "OptionName": "SPRING_PROFILES_ACTIVE",
+                "Value": "prod"
+              },
+              {
+                "Namespace": "aws:elasticbeanstalk:application:environment",
+                "OptionName": "DATABASE_URL",
+                "Value": ${{ toJSON(secrets.DATABASE_URL) }}
+              },
+              {
+                "Namespace": "aws:elasticbeanstalk:application:environment",
+                "OptionName": "DATABASE_USERNAME",
+                "Value": ${{ toJSON(secrets.DATABASE_USERNAME) }}
+              },
+              {
+                "Namespace": "aws:elasticbeanstalk:application:environment",
+                "OptionName": "DATABASE_PASSWORD",
+                "Value": ${{ toJSON(secrets.DATABASE_PASSWORD) }}
+              },
+              {
+                "Namespace": "aws:elasticbeanstalk:environment:process:default",
+                "OptionName": "HealthCheckPath",
+                "Value": "/actuator/health"
+              }
+            ]

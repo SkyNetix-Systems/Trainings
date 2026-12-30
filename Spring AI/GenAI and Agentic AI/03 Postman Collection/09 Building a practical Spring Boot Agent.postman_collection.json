@@ -1,0 +1,39 @@
+{
+  "info": {
+    "_postman_id": "b10db88e-87dd-4b3f-9138-22c3cfa93eb1",
+    "name": "09 Building a practical Spring Boot Agent",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8731187"
+  },
+  "item": [
+    {
+      "name": "Creator's Agent",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"creatorId\": \"chai-trails\",\n    \"recordingId\": \"jaipur-food-walk\",\n    \"goal\": \"Create exactly three standalone posts for this week. Follow our creator rules and do not schedule anything.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/creator-cut",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "creator-cut"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

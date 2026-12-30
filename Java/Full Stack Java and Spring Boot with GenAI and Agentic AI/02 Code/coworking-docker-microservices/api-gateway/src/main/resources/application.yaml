@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: api-gateway
+
+# Api Gateway config
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: booking-service
+              uri: lb://BOOKING-SERVICE
+              predicates:
+                - Path=/api/v1/bookings/**
+              filters:
+                - StripPrefix=2
+                # - RedirectTo=302, https://chaicode.com
+            - id: space-service
+              uri: lb://SPACE-SERVICE
+              predicates:
+                - Path=/api/v1/spaces/**
+              filters:
+                - StripPrefix=2
+                - AddRequestHeader=X-Custom-Header, CoworkingDesk
+
+# Eureka config
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka

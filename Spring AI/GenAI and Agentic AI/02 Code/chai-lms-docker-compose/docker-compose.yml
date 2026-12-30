@@ -1,0 +1,28 @@
+services:
+  lms-db:
+    image: postgres:17
+    container_name: lms-db
+    environment:
+      POSTGRES_DB: chai_lms
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+    volumes:
+      - lms-db-data:/var/lib/postgresql/data
+    networks:
+      - lms-network
+
+  lms-service:
+    image: anirudhjwala/chai-lms
+    container_name: chai-lms
+    ports:
+      - "8090:8080"
+    depends_on:
+      - lms-db
+    networks:
+      - lms-network
+
+volumes:
+  lms-db-data:
+
+networks:
+  lms-network:
