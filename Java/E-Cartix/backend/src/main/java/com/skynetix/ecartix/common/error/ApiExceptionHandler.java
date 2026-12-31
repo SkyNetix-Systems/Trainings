@@ -38,14 +38,14 @@ public class ApiExceptionHandler {
     ResponseEntity<Map<String, Object>> validation(
             MethodArgumentNotValidException ex, HttpServletRequest request) {
         Map<String, String> fieldErrors = ex.getBindingResult().getFieldErrors().stream()
-            .collect(Collectors.toMap(
-                error -> error.getField(),
-                error -> error.getDefaultMessage() == null ? "Invalid value" : error.getDefaultMessage(),
-                (first, second) -> first,
-                LinkedHashMap::new
-            ));
+                .collect(Collectors.toMap(
+                        error -> error.getField(),
+                        error -> error.getDefaultMessage() == null ? "Invalid value" : error.getDefaultMessage(),
+                        (first, second) -> first,
+                        LinkedHashMap::new
+                ));
         return response(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR",
-            "Request validation failed", request, fieldErrors);
+                "Request validation failed", request, fieldErrors);
     }
 
     @ExceptionHandler(Exception.class)
@@ -53,7 +53,7 @@ public class ApiExceptionHandler {
             Exception ex, HttpServletRequest request) {
         // Do not expose internal exception details to API clients.
         return response(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_ERROR",
-            "An unexpected error occurred", request, Map.of());
+                "An unexpected error occurred", request, Map.of());
     }
 
     private ResponseEntity<Map<String, Object>> response(
