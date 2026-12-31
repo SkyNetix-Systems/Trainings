@@ -1,3 +1,4 @@
+
 package com.skynetix.ecartix.common.config;
 
 import org.springframework.context.annotation.Bean;
@@ -10,17 +11,40 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 public class SecurityConfig {
+
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        return http.csrf(csrf -> csrf.disable())
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http) throws Exception {
+
+        http
+                .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/v1/products/**", "/api/v1/categories/**", "/actuator/health", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
-                        .anyRequest().authenticated())
-                .httpBasic(Customizer.withDefaults()).build();
+
+                        // Public Actuator health endpoints
+                        .requestMatchers(request -> {
+                            String uri = request.getRequestURI();
+
+                            return uri.equals("/api/v1/actuator/health")
+                                    || uri.startsWith(
+                                    "/api/v1/actuator/health/");
+                        }).permitAll()
+
+                        // Public product endpoints
+                        .requestMatchers(request ->
+                                request.getRequestURI().startsWith(
+                                        "/api/v1/products/")
+                        ).permitAll()
+
+                        // Everything else requires authentication
+                        .anyRequest().authenticated()
+                )
+                .httpBasic(Customizer.withDefaults());
+
+        return http.build();
     }
 
     @Bean
-    PasswordEncoder passwordEncoder() {
+    public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 }

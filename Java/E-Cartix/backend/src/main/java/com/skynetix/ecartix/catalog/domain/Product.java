@@ -9,6 +9,9 @@ import java.util.Set;
 @Entity
 @Table(name = "products", uniqueConstraints = @UniqueConstraint(columnNames = "slug"))
 public class Product extends BaseEntity {
+    @ManyToMany
+    @JoinTable(name = "product_categories", joinColumns = @JoinColumn(name = "product_id"), inverseJoinColumns = @JoinColumn(name = "category_id"))
+    private final Set<Category> categories = new HashSet<>();
     @Column(nullable = false, length = 180)
     private String name;
     @Column(nullable = false, length = 200)
@@ -19,9 +22,6 @@ public class Product extends BaseEntity {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private ProductStatus status = ProductStatus.DRAFT;
-    @ManyToMany
-    @JoinTable(name = "product_categories", joinColumns = @JoinColumn(name = "product_id"), inverseJoinColumns = @JoinColumn(name = "category_id"))
-    private final Set<Category> categories = new HashSet<>();
 
     protected Product() {
     }

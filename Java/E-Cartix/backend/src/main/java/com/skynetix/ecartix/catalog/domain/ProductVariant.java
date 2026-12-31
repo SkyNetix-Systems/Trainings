@@ -8,6 +8,8 @@ import java.math.BigDecimal;
 @Entity
 @Table(name = "product_variants", uniqueConstraints = @UniqueConstraint(columnNames = "sku"))
 public class ProductVariant extends BaseEntity {
+    @Column(columnDefinition = "jsonb")
+    private final String attributesJson = "{}";
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "product_id")
     private Product product;
@@ -17,8 +19,6 @@ public class ProductVariant extends BaseEntity {
     private BigDecimal price;
     @Column(nullable = false, length = 3)
     private String currency = "INR";
-    @Column(columnDefinition = "jsonb")
-    private final String attributesJson = "{}";
 
     protected ProductVariant() {
     }

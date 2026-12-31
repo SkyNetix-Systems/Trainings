@@ -37,7 +37,13 @@ public class CartService {
         Cart c = carts.findById(cartId).orElseThrow(() -> new NoSuchElementException("Cart not found"));
         if (c.getStatus() != CartStatus.ACTIVE) throw new IllegalStateException("Cart is not active");
         var v = variants.findById(r.variantId()).orElseThrow(() -> new NoSuchElementException("Variant not found"));
-        var item = items.save(new CartItem(c, v, r.quantity()));
+        var item = items.findByCartIdAndVariantId(cartId, v.getId())
+                .map(existing -> {
+                    existing.addQuantity(r.quantity());
+                    return existing;
+                })
+                .orElseGet(() -> new CartItem(c, v, r.quantity()));
+        item = items.save(item);
         return new CartItemResponse(item.getId(), v.getId(), v.getSku(), item.getQuantity());
     }
 }
