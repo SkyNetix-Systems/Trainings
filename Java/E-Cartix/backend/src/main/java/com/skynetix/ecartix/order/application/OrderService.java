@@ -1,7 +1,7 @@
 package com.skynetix.ecartix.order.application;
 
-import com.skynetix.ecartix.order.api.OrderDtos.CreateOrderRequest;
-import com.skynetix.ecartix.order.api.OrderDtos.OrderResponse;
+import com.skynetix.ecartix.order.api.dto.CreateOrderRequest;
+import com.skynetix.ecartix.order.api.dto.OrderResponse;
 import com.skynetix.ecartix.order.domain.Order;
 import com.skynetix.ecartix.order.infrastructure.OrderRepository;
 import org.springframework.stereotype.Service;

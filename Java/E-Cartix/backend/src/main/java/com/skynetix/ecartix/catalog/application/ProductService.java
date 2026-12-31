@@ -1,9 +1,9 @@
 package com.skynetix.ecartix.catalog.application;
 
-import com.skynetix.ecartix.catalog.api.ProductDtos.CreateProductRequest;
-import com.skynetix.ecartix.catalog.api.ProductDtos.CreateVariantRequest;
-import com.skynetix.ecartix.catalog.api.ProductDtos.ProductResponse;
-import com.skynetix.ecartix.catalog.api.ProductDtos.VariantResponse;
+import com.skynetix.ecartix.catalog.api.dto.CreateProductRequest;
+import com.skynetix.ecartix.catalog.api.dto.ProductResponse;
+import com.skynetix.ecartix.catalog.api.dto.CreateVariantRequest;
+import com.skynetix.ecartix.catalog.api.dto.VariantResponse;
 import com.skynetix.ecartix.catalog.domain.Product;
 import com.skynetix.ecartix.catalog.domain.ProductStatus;
 import com.skynetix.ecartix.catalog.domain.ProductVariant;

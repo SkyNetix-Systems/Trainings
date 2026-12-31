@@ -13,11 +13,11 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Service
-public class DatabaseUserDetailsService implements UserDetailsService {
+public class DBUserDetailsService implements UserDetailsService {
 
     private final UserRepository users;
 
-    public DatabaseUserDetailsService(UserRepository users) {
+    public DBUserDetailsService(UserRepository users) {
         this.users = users;
     }
 

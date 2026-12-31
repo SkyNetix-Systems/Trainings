@@ -1,7 +1,7 @@
 package com.skynetix.ecartix.order.api;
 
-import com.skynetix.ecartix.order.api.OrderDtos.CreateOrderRequest;
-import com.skynetix.ecartix.order.api.OrderDtos.OrderResponse;
+import com.skynetix.ecartix.order.api.dto.CreateOrderRequest;
+import com.skynetix.ecartix.order.api.dto.OrderResponse;
 import com.skynetix.ecartix.order.application.OrderService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;

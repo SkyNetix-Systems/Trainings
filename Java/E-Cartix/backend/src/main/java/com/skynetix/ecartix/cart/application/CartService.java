@@ -1,7 +1,7 @@
 package com.skynetix.ecartix.cart.application;
 
-import com.skynetix.ecartix.cart.api.CartDtos.AddCartItemRequest;
-import com.skynetix.ecartix.cart.api.CartDtos.CartItemResponse;
+import com.skynetix.ecartix.cart.api.dto.AddCartItemRequest;
+import com.skynetix.ecartix.cart.api.dto.CartItemResponse;
 import com.skynetix.ecartix.cart.domain.Cart;
 import com.skynetix.ecartix.cart.domain.CartItem;
 import com.skynetix.ecartix.cart.domain.CartStatus;

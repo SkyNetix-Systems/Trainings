@@ -1,7 +1,7 @@
 package com.skynetix.ecartix.inventory.api;
 
-import com.skynetix.ecartix.inventory.api.InventoryDtos.AdjustStockRequest;
-import com.skynetix.ecartix.inventory.api.InventoryDtos.InventoryResponse;
+import com.skynetix.ecartix.inventory.api.dto.AdjustStockRequest;
+import com.skynetix.ecartix.inventory.api.dto.InventoryResponse;
 import com.skynetix.ecartix.inventory.application.InventoryService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;

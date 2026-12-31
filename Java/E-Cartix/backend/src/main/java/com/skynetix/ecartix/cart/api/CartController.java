@@ -1,8 +1,8 @@
 package com.skynetix.ecartix.cart.api;
 
-import com.skynetix.ecartix.cart.api.CartDtos.AddCartItemRequest;
-import com.skynetix.ecartix.cart.api.CartDtos.CartItemResponse;
-import com.skynetix.ecartix.cart.api.CartDtos.CreateCartRequest;
+import com.skynetix.ecartix.cart.api.dto.CreateCartRequest;
+import com.skynetix.ecartix.cart.api.dto.AddCartItemRequest;
+import com.skynetix.ecartix.cart.api.dto.CartItemResponse;
 import com.skynetix.ecartix.cart.application.CartService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
